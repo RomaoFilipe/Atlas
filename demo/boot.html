@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas · demonstração</title>
+<meta name="description" content="Atlas: plantas 2D, bastidores 3D, inventário de rede e percursos de cabos. Demonstração interativa no browser.">
+<link rel="icon" href="/demo/app-icon.svg">
+<style>
+  html,body{height:100%;margin:0}
+  body{display:grid;place-items:center;background:#0f172a;color:#e2e8f0;font:500 15px/1.5 system-ui,sans-serif;text-align:center}
+  .s{width:28px;height:28px;margin:0 auto 16px;border:3px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:r .8s linear infinite}
+  @keyframes r{to{transform:rotate(1turn)}}
+  small{color:#94a3b8}
+</style>
+</head>
+<body>
+<main>
+  <div class="s" aria-hidden="true"></div>
+  <p id="m">A preparar a demonstração do Atlas…</p>
+  <small>Primeira visita: cerca de 4 MB. Os dados ficam só neste browser.</small>
+</main>
+<script>
+(async () => {
+  const m = document.getElementById('m');
+  if (!('serviceWorker' in navigator)) {
+    m.textContent = 'Este browser não suporta a demonstração (service workers). Experimenta o Chrome, Edge, Firefox ou Safari atualizados, fora do modo privado.';
+    return;
+  }
+  try {
+    await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller)
+      await new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
+    location.reload();
+  } catch (e) {
+    m.textContent = 'Não foi possível iniciar a demonstração: ' + e.message;
+  }
+})();
+</script>
+</body>
+</html>

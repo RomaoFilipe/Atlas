@@ -57,3 +57,5 @@ docs/test-results/*
 !docs/test-results/support-project-planning-summary.json
 
 !docs/test-results/support-building-summary.json
+demo-dist/
+.vercel
