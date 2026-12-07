@@ -59,3 +59,4 @@ docs/test-results/*
 !docs/test-results/support-building-summary.json
 demo-dist/
 .vercel
+.env*
