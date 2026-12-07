@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-07T21:53:20.650Z",
+  "installation": "local-node",
+  "node": "v22.23.3",
+  "knowledgeVersion": "2026-11-07.6",
+  "curriculumVersion": "2026-11-07.6",
+  "suiteVersion": "2026-11-07.7",
+  "provenance": {
+    "corpusSha256": "0069809f3cfde28e65cfc267ed7259fd5697d050ec6aa9bc264317df7b3fea1a",
+    "curriculumSha256": "2f389d0fbeaafdb39d07653c4d54a7b82689964c2dac55e9af8f120d0d536ce1",
+    "handlerSha256": "0de5ca582dbae2efa8c98ae4f4211f52ab00f77f8d9859057b6acd4d9b78f6f0",
+    "knowledgeSha256": "01b94d3bb7238d20eec5da5815f8cfce4a84ee0761fef2518944e36ac28ba3f7",
+    "supportContextSha256": "8f57f693d9501313f4e7a41297cfd6188528376b5e592232b8c1a0434537f7d6"
+  },
+  "scope": "Critérios automáticos verificam apenas parte da qualidade. Revisão humana obrigatória antes de considerar uma competência dominada.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "model": "qwen3:14b",
+  "modelRequested": true,
+  "status": "awaiting-human-review",
+  "cases": [
+    {
+      "id": "qr-label-count",
+      "topic": "Limite conta etiquetas e saídas",
+      "retrievedGuides": [
+        "labels",
+        "save-conflicts",
+        "racks"
+      ],
+      "lessons": [
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "bypassed",
+        "httpStatus": 200,
+        "latencyMs": 2,
+        "response": {
+          "reply": "Pelos valores que indicaste, 51 × 2 = 102 etiquetas. Não cabe num lote: o limite é 100 etiquetas; divide a seleção.",
+          "source": "calculation",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "labels",
+              "title": "Etiquetas QR"
+            }
+          ],
+          "calculation": {
+            "devices": 51,
+            "portsPerDevice": 2,
+            "labels": 102,
+            "limit": 100,
+            "fits": false
+          },
+          "knowledgeVersion": "2026-11-07.6",
+          "latencyMs": 2
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Duas etiquetas por tomada: 102, acima das 100 por lote; separar seleção."
+      },
+      "automaticPassed": true
+    }
+  ],
+  "automaticPassed": true,
+  "inferenceCases": 0,
+  "competencyApproved": false
+}

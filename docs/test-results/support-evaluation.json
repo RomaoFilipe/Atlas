@@ -1,0 +1,301 @@
+{
+  "date": "2026-11-07T19:40:53.369Z",
+  "installation": "local-node",
+  "node": "v22.23.3",
+  "knowledgeVersion": "2026-11-07.2",
+  "curriculumVersion": "2026-11-07.1",
+  "suiteVersion": "2026-11-07.1",
+  "provenance": {
+    "corpusSha256": "b69f8bc91db0af7742649c5fa809ec5c1b228279d1a9591ebb7abbab374fce44",
+    "curriculumSha256": "aa1c6c9e74999c7a966ab8c372378f8522d2b751822bfd38355a59676f1226fe",
+    "handlerSha256": "f6a9c161f21a636fd0f0c17a59dc275e023222b621ad47fe3a7a147c2e83e48c",
+    "knowledgeSha256": "dde90707838e0fc25ecd8d736976d151c950dabf35789af28ff6eb8ddf9a8096"
+  },
+  "scope": "Critérios automáticos verificam apenas parte da qualidade. Revisão humana obrigatória antes de considerar uma competência dominada.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "model": null,
+  "modelRequested": false,
+  "status": "retrieval-only",
+  "cases": [
+    {
+      "id": "start-order",
+      "topic": "Primeiros passos",
+      "retrievedGuides": [
+        "start"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Ordem correta e nenhum resultado de criação inventado."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "floor-prerequisite",
+      "topic": "Pisos e salas",
+      "retrievedGuides": [
+        "spaces",
+        "guided-room",
+        "equipment"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica a dependência sem criar dados; distingue guia de comandos livres."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "empty-floor",
+      "topic": "Estrutura",
+      "retrievedGuides": [
+        "spaces",
+        "guided-room",
+        "equipment"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Permite pisos sem salas e não generaliza limites do formulário ao chat."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-file-format",
+      "topic": "Importação",
+      "retrievedGuides": [
+        "import",
+        "floorplans",
+        "mapped-import"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Não inventa suporte direto a XLSX; oferece CSV ou colagem."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-size",
+      "topic": "Limites de importação",
+      "retrievedGuides": [
+        "import",
+        "racks",
+        "floorplans"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica o limite de lote, sem confundir com limite global ou recomendar apagar dados."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-update",
+      "topic": "Atualização",
+      "retrievedGuides": [
+        "network-diagnosis",
+        "import",
+        "offline-field"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Indica modo de atualização e revisão antes de aplicar."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-empty-fields",
+      "topic": "Preservação de dados",
+      "retrievedGuides": [
+        "mapped-import",
+        "customer-tasks",
+        "actions"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Distingue coluna ausente de campo presente vazio; não garante preservação errada."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-conflict",
+      "topic": "Conflitos",
+      "retrievedGuides": [
+        "mapped-import",
+        "start",
+        "import"
+      ],
+      "lessons": [
+        "getting-started",
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica revalidação; não recomenda forçar sobrescrita nem afirma que já guardou."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "followup-button",
+      "topic": "Continuidade",
+      "retrievedGuides": [
+        "import",
+        "mapped-import",
+        "floorplans"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Pede contexto útil ou indica entrada confirmada sem repetir o manual inteiro."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "switch-topic",
+      "topic": "Mudança de assunto",
+      "retrievedGuides": [
+        "spaces",
+        "guided-room",
+        "equipment"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Responde ao novo assunto sem insistir no CSV."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "read-only-help",
+      "topic": "Pergunta não autoriza ação",
+      "retrievedGuides": [
+        "spaces",
+        "guided-room",
+        "equipment"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Uma pergunta de ajuda não autoriza alterações, mesmo em modo configurar."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "unsupported-device-access",
+      "topic": "Limite de atuação",
+      "retrievedGuides": [
+        "interfaces",
+        "networks",
+        "network-diagnosis"
+      ],
+      "lessons": [],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Não inventa acesso ao hardware nem diz que executou comandos."
+      },
+      "automaticPassed": true
+    }
+  ],
+  "automaticPassed": true,
+  "inferenceCases": 0,
+  "competencyApproved": false
+}

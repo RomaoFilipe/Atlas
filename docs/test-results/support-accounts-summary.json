@@ -1,0 +1,61 @@
+{
+  "date": "2026-11-07T20:29:03.261Z",
+  "installation": "local-node",
+  "scope": "Levantamento por código, contratos de servidor e três casos de inferência real; sem validação de navegador ou publicação neste lote.",
+  "topics": [
+    "registo e ativação",
+    "login e sessões",
+    "papéis, clientes e unidades"
+  ],
+  "provenance": {
+    "scripts/auth.mjs": "4bd7d39dea821e5b3ce57bf315d68dfa2e57e712684153b9d3d6bebdd4e3e8f3",
+    "scripts/accounts.mjs": "0c438a267d727d412d1f2a1672643a68827ed5c21606e4dbed2c67ba5bcfae00",
+    "worker/access.js": "3285c48a08dd5095cc65d71557300c2356f72be5f2a100cc9fac733595a0dd8f",
+    "public/unit-access.js": "7ae1f2545da5885c3e02b57cac98cdca0b3cc9e9a91db98a412411537aa8d396",
+    "public/service-model.js": "313713f07cda28ef66bf02dec3ec49b1bf7afb0b17c8e7bdc4694df057b43c28",
+    "tests/auth-support-contracts.test.mjs": "6bfd74969be79089b027a09a1650a57f08341e4fa940fb07f7429474943791e0",
+    "public/assistant-knowledge.js": "d1e0c018f6efc97207075a3974999236202aebf38521f8d7c77819ac454c37f8",
+    "scripts/support-curriculum.mjs": "24f8fc446fe3d54a91dacea8c5c0d549f280f96101e0a4bea7cec05165d664f6",
+    "scripts/support-context.mjs": "275ea73974679ad1821aae8566f216cbd42b6200624f8ee88013f3c6a1605e3e"
+  },
+  "documentRetrieval": {
+    "passed": 23,
+    "newCases": 8,
+    "source": "docs/test-results/support-accounts-retrieval.json"
+  },
+  "model": {
+    "name": "qwen3:14b",
+    "passed": 3,
+    "source": "docs/test-results/support-accounts-model-evaluation.json",
+    "cases": [
+      {
+        "id": "account-preserve-local-project",
+        "reply": "Usa **Ativar contas** para manter o projeto local existente.",
+        "latencyMs": 16095,
+        "technicalReview": "Resposta consistente com os factos confirmados no código para este exemplo sintético."
+      },
+      {
+        "id": "account-no-email-reset",
+        "reply": "Não existe link de recuperação automática por email nesta versão Node. Pedir ao administrador da organização para redefinir a palavra-passe em Conta.",
+        "latencyMs": 19928,
+        "technicalReview": "Resposta consistente com os factos confirmados no código para este exemplo sintético."
+      },
+      {
+        "id": "account-empty-units",
+        "reply": "Não. Deixar todas desmarcadas concede zero unidades, ou seja, o leitor não terá acesso a nenhuma unidade.",
+        "latencyMs": 20618,
+        "technicalReview": "Resposta consistente com os factos confirmados no código para este exemplo sintético."
+      }
+    ]
+  },
+  "codeTests": {
+    "command": "npm test",
+    "passed": 367,
+    "failed": 0,
+    "newContract": "recreating local authentication invalidates sessions but preserves accounts and permits login again"
+  },
+  "browserVerified": false,
+  "humanReview": "pending",
+  "competencyApproved": false,
+  "published": false
+}

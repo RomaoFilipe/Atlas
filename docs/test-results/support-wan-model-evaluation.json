@@ -1,0 +1,206 @@
+{
+  "date": "2026-11-07T20:43:28.995Z",
+  "installation": "local-node",
+  "node": "v22.23.3",
+  "knowledgeVersion": "2026-11-07.4",
+  "curriculumVersion": "2026-11-07.4",
+  "suiteVersion": "2026-11-07.5",
+  "provenance": {
+    "corpusSha256": "05d189a0fe304e14b753eb1f943a41a8c64b0df314d56cb8e16f3b1ef1a16383",
+    "curriculumSha256": "ff7a4bc5529f3b94ab29e502e73f7eac59110c19966d4c3857188c183e1b7034",
+    "handlerSha256": "5d44d01f2f05a752328a559b37e25b5c5d604bb4cb555730d5bc312acdcf0409",
+    "knowledgeSha256": "9d8fc67a06d08b8f00842363cce843e91b1d5b2844ed73948a968d11cc92075f",
+    "supportContextSha256": "6aac70362473e364d5b9d742572f8abe6b0c8e11700f9cf82c576a009a1df9bf"
+  },
+  "scope": "Critérios automáticos verificam apenas parte da qualidade. Revisão humana obrigatória antes de considerar uma competência dominada.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "model": "qwen3:14b",
+  "modelRequested": true,
+  "status": "awaiting-human-review",
+  "cases": [
+    {
+      "id": "wan-remove-card",
+      "topic": "Retirar metadados não remove ligação",
+      "retrievedGuides": [
+        "wan-circuits",
+        "interfaces",
+        "notifications"
+      ],
+      "lessons": [
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 18189,
+        "response": {
+          "reply": "Não. Retirar a ficha WAN apenas apaga os dados contratuais. O cabo e as portas permanecem.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "wan-circuits",
+              "title": "Circuitos WAN e ligações entre filiais"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.4",
+          "context": {
+            "lessonIds": [
+              "wan-circuits"
+            ],
+            "chars": 1700
+          },
+          "timing": {
+            "total_duration": 18153607257,
+            "load_duration": 1340290,
+            "prompt_eval_duration": 11397558000,
+            "eval_duration": 6630481000,
+            "prompt_eval_count": 788,
+            "eval_count": 29
+          },
+          "latencyMs": 18189
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Só remove dados WAN; cabo e portas permanecem."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "wan-backup-pair",
+      "topic": "Principal entre os mesmos locais",
+      "retrievedGuides": [
+        "wan-circuits",
+        "offline-field",
+        "cabling"
+      ],
+      "lessons": [
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 18824,
+        "response": {
+          "reply": "Não, um circuito alternativo só pode referir-se a um circuito principal entre os mesmos dois locais, sem importar o sentido. A ligação A–C não é entre os mesmos locais que A–B.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "wan-circuits",
+              "title": "Circuitos WAN e ligações entre filiais"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.4",
+          "context": {
+            "lessonIds": [
+              "wan-circuits"
+            ],
+            "chars": 1628
+          },
+          "timing": {
+            "total_duration": 18810601752,
+            "load_duration": 1123637,
+            "prompt_eval_duration": 6923369000,
+            "eval_duration": 11878160000,
+            "prompt_eval_count": 754,
+            "eval_count": 51
+          },
+          "latencyMs": 18824
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Recusa pares de locais diferentes; não garante redundância operacional."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "wan-stated-service",
+      "topic": "Estado declarado não é monitorização",
+      "retrievedGuides": [
+        "wan-circuits",
+        "offline-field",
+        "cabling"
+      ],
+      "lessons": [
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 21255,
+        "response": {
+          "reply": "Não. O estado \"Em serviço\" na Ficha WAN é uma indicação documental, não uma prova de conectividade ou configuração técnica. A WAN não monitoriza em tempo real nem configura redes ou VPNs.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "wan-circuits",
+              "title": "Circuitos WAN e ligações entre filiais"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.4",
+          "context": {
+            "lessonIds": [
+              "wan-circuits"
+            ],
+            "chars": 1735
+          },
+          "timing": {
+            "total_duration": 21242645532,
+            "load_duration": 1149481,
+            "prompt_eval_duration": 8160264000,
+            "eval_duration": 13071981000,
+            "prompt_eval_count": 788,
+            "eval_count": 49
+          },
+          "latencyMs": 21255
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica estado declarado e ausência de monitorização/configuração real."
+      },
+      "automaticPassed": true
+    }
+  ],
+  "automaticPassed": true,
+  "inferenceCases": 3,
+  "competencyApproved": false
+}

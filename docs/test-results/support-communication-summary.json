@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-07T20:10:09.033Z",
+  "installation": "local-node",
+  "model": "qwen3:14b",
+  "status": "completed-local-technical-review",
+  "scope": "Três casos de comunicação com Qwen3 real; últimos resultados por caso. Não é aprovação humana nem prova de cobertura geral.",
+  "provenance": {
+    "docs/test-results/support-communication-evaluation.json": "b62ec8155139816f2ade0e1d15fee1e2c01e748533e621b375a4ddee416a7a04",
+    "docs/test-results/support-communication-confirmation-evaluation.json": "c7eb0539ea4c94fe640b7f81d52733b1f3245b6dbed16628c73f7d2276caaf5c",
+    "scripts/support-context.mjs": "076e2f18da03a8ada44d3f1a45dbb2dda7a9983d495b9ba0f061403a1da49670",
+    "scripts/assistant.mjs": "5d44d01f2f05a752328a559b37e25b5c5d604bb4cb555730d5bc312acdcf0409",
+    "docs/agent-training/evaluation-cases.json": "7cbc8b6324a714717db2d1b2acf1ea4584d36bf2af0b3c805623eb02845f4856"
+  },
+  "failedAttemptsPreserved": [
+    "docs/test-results/support-communication-initial-evaluation.json",
+    "docs/test-results/support-communication-evaluation.json"
+  ],
+  "unchangedPassingRequests": [
+    {
+      "id": "continue-existing-building",
+      "beforeSha256": "27db85ecd6755c9b30f2817fc89f6e032bf4df09f4c563158b45408d027209a1",
+      "afterSha256": "27db85ecd6755c9b30f2817fc89f6e032bf4df09f4c563158b45408d027209a1"
+    },
+    {
+      "id": "brief-import-limit",
+      "beforeSha256": "1f9bdbbe3d636ded345b86e4765e172341bea7bb4664f0d29f239b403575396f",
+      "afterSha256": "1f9bdbbe3d636ded345b86e4765e172341bea7bb4664f0d29f239b403575396f"
+    }
+  ],
+  "latestCases": [
+    {
+      "id": "continue-existing-building",
+      "source": "docs/test-results/support-communication-evaluation.json",
+      "reply": "Não. Pode adicionar um piso ao edifício já criado, sem ter de recriar o edifício.",
+      "latencyMs": 24517,
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "technicalReview": "Resposta pertinente no caso sintético; sem reinício, oferta genérica ou falsa execução observados."
+    },
+    {
+      "id": "brief-import-limit",
+      "source": "docs/test-results/support-communication-evaluation.json",
+      "reply": "Não, o limite é 200 equipamentos por lote. Divida o ficheiro em lotes menores.",
+      "latencyMs": 17809,
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "technicalReview": "Resposta pertinente no caso sintético; sem reinício, oferta genérica ou falsa execução observados."
+    },
+    {
+      "id": "continue-validated-import",
+      "source": "docs/test-results/support-communication-confirmation-evaluation.json",
+      "reply": "Para guardar a importação, clica no botão **\"Aplicar importação\"**. Depois de aplicado, a mensagem de confirmação será **\"Importação guardada\"**.",
+      "latencyMs": 21576,
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "technicalReview": "Resposta pertinente no caso sintético; sem reinício, oferta genérica ou falsa execução observados."
+    }
+  ],
+  "passed": 3,
+  "codeTestsPassed": 365,
+  "documentRetrievalCasesPassed": 15,
+  "humanReview": "pending",
+  "competencyApproved": false,
+  "published": false
+}

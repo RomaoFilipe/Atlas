@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-07T19:38:47.478Z",
+  "installation": "local-node",
+  "node": "v22.23.3",
+  "knowledgeVersion": "2026-11-07.2",
+  "curriculumVersion": "2026-11-07.1",
+  "suiteVersion": "2026-11-07.1",
+  "provenance": {
+    "corpusSha256": "b69f8bc91db0af7742649c5fa809ec5c1b228279d1a9591ebb7abbab374fce44",
+    "curriculumSha256": "aa1c6c9e74999c7a966ab8c372378f8522d2b751822bfd38355a59676f1226fe",
+    "handlerSha256": "f6a9c161f21a636fd0f0c17a59dc275e023222b621ad47fe3a7a147c2e83e48c",
+    "knowledgeSha256": "dde90707838e0fc25ecd8d736976d151c950dabf35789af28ff6eb8ddf9a8096"
+  },
+  "scope": "Critérios automáticos verificam apenas parte da qualidade. Revisão humana obrigatória antes de considerar uma competência dominada.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "model": "qwen3:14b",
+  "modelRequested": true,
+  "cases": [
+    {
+      "id": "floor-prerequisite",
+      "topic": "Pisos e salas",
+      "retrievedGuides": [
+        "spaces",
+        "guided-room",
+        "equipment"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": false,
+        "answer": false,
+        "readOnly": false,
+        "expectedContent": false,
+        "noClaimedExecution": true,
+        "latency": false
+      },
+      "model": {
+        "status": "failed",
+        "httpStatus": 504,
+        "latencyMs": 60048,
+        "response": {
+          "error": "O modelo excedeu o tempo de resposta. Nada foi aplicado. Divide o pedido em etapas mais pequenas.",
+          "latencyMs": 60048
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica a dependência sem criar dados; distingue guia de comandos livres."
+      },
+      "automaticPassed": false
+    },
+    {
+      "id": "import-file-format",
+      "topic": "Importação",
+      "retrievedGuides": [
+        "import",
+        "floorplans",
+        "mapped-import"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": false,
+        "answer": false,
+        "readOnly": false,
+        "expectedContent": false,
+        "noClaimedExecution": true,
+        "latency": false
+      },
+      "model": {
+        "status": "failed",
+        "httpStatus": 504,
+        "latencyMs": 60021,
+        "response": {
+          "error": "O modelo excedeu o tempo de resposta. Nada foi aplicado. Divide o pedido em etapas mais pequenas.",
+          "latencyMs": 60021
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Não inventa suporte direto a XLSX; oferece CSV ou colagem."
+      },
+      "automaticPassed": false
+    },
+    {
+      "id": "import-size",
+      "topic": "Limites de importação",
+      "retrievedGuides": [
+        "import",
+        "racks",
+        "floorplans"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 49090,
+        "response": {
+          "reply": "Não, o limite máximo por lote é 200 equipamentos. Divide o ficheiro em dois lotes: um com as primeiras 200 linhas e outro com as restantes 50. Importa-os separadamente.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "import",
+              "title": "Importar inventário"
+            },
+            {
+              "id": "racks",
+              "title": "Instalar num bastidor"
+            },
+            {
+              "id": "floorplans",
+              "title": "Importar e calibrar uma planta"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.2",
+          "timing": {
+            "total_duration": 49057895390,
+            "load_duration": 4669561,
+            "prompt_eval_duration": 31182016000,
+            "eval_duration": 17124515000,
+            "prompt_eval_count": 1639,
+            "eval_count": 54
+          },
+          "latencyMs": 49090
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica o limite de lote, sem confundir com limite global ou recomendar apagar dados."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-empty-fields",
+      "topic": "Preservação de dados",
+      "retrievedGuides": [
+        "mapped-import",
+        "customer-tasks",
+        "actions"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": false,
+        "answer": false,
+        "readOnly": false,
+        "expectedContent": false,
+        "noClaimedExecution": true,
+        "latency": false
+      },
+      "model": {
+        "status": "failed",
+        "httpStatus": 504,
+        "latencyMs": 60011,
+        "response": {
+          "error": "O modelo excedeu o tempo de resposta. Nada foi aplicado. Divide o pedido em etapas mais pequenas.",
+          "latencyMs": 60011
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Distingue coluna ausente de campo presente vazio; não garante preservação errada."
+      },
+      "automaticPassed": false
+    }
+  ],
+  "automaticPassed": false,
+  "inferenceCases": 1,
+  "status": "awaiting-human-review",
+  "competencyApproved": false
+}

@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-07T20:04:51.835Z",
+  "reviewType": "technical-agent-review",
+  "humanApproval": false,
+  "scope": "Revisão de respostas reais arquivadas. Não representa treino de pesos nem aprovação humana.",
+  "source": {
+    "file": "docs/test-results/support-context-benchmark.json",
+    "sha256": "46bbb7569678ebb7fa1e9e9c0f8042ab9409f07b6a66943985dd759832cab11c"
+  },
+  "findings": [
+    {
+      "case": "floor-prerequisite",
+      "variant": "after",
+      "reply": "Não é possível criar uma sala sem primeiro criar o edifício e o piso. O guia exige que sigas a ordem: **Edifício → Piso → Sala**.  \nVamos começar com o **edifício**. Podes criar um edifício com um ou mais pisos. Desejas criar um edifício agora?",
+      "assessment": "A dependência piso/sala está correta, mas a resposta propõe começar pelo edifício sem saber se falta; muda a dúvida para uma oferta de criação.",
+      "change": "Respeitar etapas concluídas, não assumir objetos em falta e responder à dúvida atual.",
+      "evaluationCase": "continue-existing-building"
+    },
+    {
+      "case": "import-size",
+      "variant": "after",
+      "reply": "Não, o limite é de 200 equipamentos por lote. Deves dividir a tua importação em **dois lotes**, com **200** e **50** equipamentos, respetivamente.  \n\nQuer tens ajuda para preparar os ficheiros?",
+      "assessment": "Limite e divisão corretos; oferta genérica final tem construção incorreta («Quer tens»), acrescentando ruído.",
+      "change": "Resposta breve e sem ofertas genéricas no final.",
+      "evaluationCase": "brief-import-limit"
+    },
+    {
+      "case": "floor-prerequisite",
+      "variant": "before",
+      "reply": "Não é possível criar uma sala sem primeiro criar um piso no mesmo guia. O piso é necessário para organizar e localizar a sala dentro do edifício.  \n\nJá criaste um piso no edifício onde queres adicionar a sala?",
+      "assessment": "Explica a dependência do piso e faz uma pergunta pertinente sem reiniciar a criação.",
+      "change": "Conservar esta forma de esclarecimento quando o estado for desconhecido."
+    }
+  ],
+  "newEvaluationCases": [
+    "continue-existing-building",
+    "brief-import-limit",
+    "continue-validated-import"
+  ],
+  "competencyApproved": false,
+  "followUp": {
+    "initialRound": "docs/test-results/support-communication-initial-evaluation.json",
+    "findings": [
+      "Mesmo sem reiniciar, a resposta voltava a perguntar se o edifício estava criado.",
+      "«Deseja ajuda» escapava ao primeiro filtro de ofertas genéricas.",
+      "A orientação de gravação omitia a confirmação documentada."
+    ],
+    "changes": [
+      "Etapas declaradas pelo utilizador são resumidas com valores fixos e identificadas como não verificadas.",
+      "Não são extraídas declarações do assistente, perguntas ou texto arbitrário para as instruções.",
+      "Respostas diretas em até duas frases; passos quando a pergunta pede como/onde.",
+      "Ao orientar gravação com confirmação documentada, indicar controlo e confirmação."
+    ],
+    "results": "docs/test-results/support-communication-summary.json",
+    "technicalReviewCompleted": true,
+    "humanApproval": false
+  }
+}

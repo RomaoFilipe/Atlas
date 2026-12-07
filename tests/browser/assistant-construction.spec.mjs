@@ -1,0 +1,28 @@
+import {test,expect} from '@playwright/test';import {normalizeProject} from '../../public/model.js';
+const origin='http://127.0.0.1:31482';
+const blank=()=>normalizeProject({version:3,name:'Teste construção',sites:[{id:'existing-site',name:'Edifício existente',x:0,z:0,w:30,d:20}],floors:[{id:'existing-floor',site:'existing-site',name:'Piso existente',level:0,elevation:0}],rooms:[],devices:[],racks:[],links:[],nets:[],templates:[]});
+async function seed(page){const {revision}=await(await page.request.get('/api/project')).json();expect((await page.request.put('/api/project',{headers:{Origin:origin},data:{revision,project:blank()}})).ok()).toBe(true);}
+test.afterEach(async({page})=>seed(page));
+async function open(page){await page.goto('/editor.html');await expect(page.locator('#saveBadge')).toContainText(/Guardado|Exemplo/);await page.locator('#openConfigurationChat').click();await page.getByRole('button',{name:'Configurar por mim',exact:true}).click();}
+async function ask(page,text,answer){await page.locator('#configurationChatPrompt').fill(text);await page.getByRole('button',{name:'Enviar mensagem',exact:true}).click();if(answer)await expect(page.locator('.chat-message-assistant').last()).toContainText(answer);}
+for(const width of [1280,390])test('building dimensions, rooms and workstations remain a single request at '+width,async({page})=>{
+ await seed(page);await page.setViewportSize({width,height:844});const posts=[];await page.route('**/api/assistant/chat',route=>{if(route.request().method()==='POST')posts.push(1);return route.fulfill({status:404,body:'offline'});});await open(page);const before=await(await page.request.get('/api/project')).json();
+ for(const [q,a] of [['Cria um edifício','largura'],['30x20','nome'],['Sede','pisos'],['1','Quantas salas'],['2','nome da sala 1'],['Gabinete A','largura'],['8x6','postos de trabalho'],['5','nome da sala 2'],['Gabinete B','largura'],['8x6','postos de trabalho'],['5','Proposta:']])await ask(page,q,a);
+ await expect(page.locator('.chat-plan-review').last()).toContainText('Gabinete A · 8 × 6 m · 5 postos');expect(await(await page.request.get('/api/project')).json()).toEqual(before);await page.locator('.chat-plan-apply').last().click();await expect(page.locator('[data-status]')).toContainText('Configuração guardada');const saved=await(await page.request.get('/api/project')).json();expect(saved.project.sites).toHaveLength(2);expect(saved.project.rooms).toHaveLength(2);expect(saved.project.devices).toHaveLength(10);expect(saved.project.devices.every(d=>d.type==='Posto de trabalho')).toBe(true);expect(saved.project.links).toEqual([]);expect(saved.project.sites[0]).toEqual(before.project.sites[0]);expect(posts).toEqual([]);
+ await page.getByRole('button',{name:'Desfazer esta configuração',exact:false}).last().click();await expect.poll(async()=>JSON.stringify((await(await page.request.get('/api/project')).json()).project)).toBe(JSON.stringify(before.project));
+});
+test('room and workstations confirm the existing destination and save correct types',async({page})=>{
+ await seed(page);await page.route('**/api/assistant/chat',route=>route.fulfill({status:404,body:'offline'}));await open(page);
+ await ask(page,'Cria uma sala','Piso existente');await ask(page,'sim','nome');await ask(page,'Escritório','largura');await ask(page,'8x6','postos');await ask(page,'0','Proposta:');await page.locator('.chat-plan-apply').last().click();await expect(page.locator('[data-status]')).toContainText('Configuração guardada');
+ await ask(page,'Cria postos de trabalho','Escritório');await ask(page,'sim','Quantos postos');await ask(page,'3','Proposta:');await page.locator('.chat-plan-apply').last().click();await expect(page.locator('[data-status]')).toContainText('Configuração guardada');const {project}=await(await page.request.get('/api/project')).json();expect(project.sites).toHaveLength(1);expect(project.rooms).toHaveLength(1);expect(project.devices).toHaveLength(3);expect(project.devices.every(d=>d.type==='Posto de trabalho'&&d.room===project.rooms[0].id)).toBe(true);
+});
+test('space failure can be corrected without losing requested rooms or posts; cancel invalidates proposal',async({page})=>{
+ await seed(page);await page.route('**/api/assistant/chat',route=>route.fulfill({status:404,body:'offline'}));await open(page);const before=await(await page.request.get('/api/project')).json();
+ for(const text of ['Cria um edifício','8x8','Pequeno','1','2','Sala A','6x6','2','Sala B','6x6','2'])await ask(page,text);
+ await expect(page.locator('[data-status]')).toContainText('Indica novas medidas');expect(await(await page.request.get('/api/project')).json()).toEqual(before);await ask(page,'30x20','Proposta:');await expect(page.locator('.chat-plan-review').last()).toContainText('Sala B · 6 × 6 m · 2 postos');
+ await ask(page,'cancelar','cancelado');await expect(page.locator('.chat-plan-apply').last()).toBeDisabled();expect(await(await page.request.get('/api/project')).json()).toEqual(before);
+});
+test('conversation mode can collect requirements but applying requires configure mode',async({page})=>{
+ await seed(page);await page.route('**/api/assistant/chat',route=>route.fulfill({status:404,body:'offline'}));await open(page);await page.getByRole('button',{name:'Só conversar',exact:true}).click();
+ for(const text of ['Cria um edifício','24x20','Vazio','0'])await ask(page,text);await expect(page.locator('[data-status]')).toContainText('Escolhe Configurar');expect(await page.locator('.chat-plan-apply').count()).toBe(0);await page.getByRole('button',{name:'Configurar por mim',exact:true}).click();await page.getByRole('button',{name:'Enviar mensagem',exact:true}).click();await expect(page.locator('.chat-plan-apply').last()).toBeEnabled();
+});

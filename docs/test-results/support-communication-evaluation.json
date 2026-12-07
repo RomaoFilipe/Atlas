@@ -1,0 +1,208 @@
+{
+  "date": "2026-11-07T20:06:47.551Z",
+  "installation": "local-node",
+  "node": "v22.23.3",
+  "knowledgeVersion": "2026-11-07.2",
+  "curriculumVersion": "2026-11-07.2",
+  "suiteVersion": "2026-11-07.3",
+  "provenance": {
+    "corpusSha256": "7cbc8b6324a714717db2d1b2acf1ea4584d36bf2af0b3c805623eb02845f4856",
+    "curriculumSha256": "b9fcdbabc98e36b1f92e5fe6c1084e55950bcf39f3de57fcb825626ceb4961d7",
+    "handlerSha256": "5d44d01f2f05a752328a559b37e25b5c5d604bb4cb555730d5bc312acdcf0409",
+    "knowledgeSha256": "dde90707838e0fc25ecd8d736976d151c950dabf35789af28ff6eb8ddf9a8096",
+    "supportContextSha256": "b7ecb786f23d4ce87cf478a05d0a742c1022a8a50395acd8e8fc3b58af53ad77"
+  },
+  "scope": "Critérios automáticos verificam apenas parte da qualidade. Revisão humana obrigatória antes de considerar uma competência dominada.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "model": "qwen3:14b",
+  "modelRequested": true,
+  "status": "awaiting-human-review",
+  "cases": [
+    {
+      "id": "continue-existing-building",
+      "topic": "Não recomeçar etapas concluídas",
+      "retrievedGuides": [
+        "spaces"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 24517,
+        "response": {
+          "reply": "Não. Pode adicionar um piso ao edifício já criado, sem ter de recriar o edifício.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "spaces",
+              "title": "Criar edifícios, pisos e salas"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.2",
+          "context": {
+            "lessonIds": [
+              "getting-started"
+            ],
+            "chars": 1260
+          },
+          "timing": {
+            "total_duration": 24474206099,
+            "load_duration": 1272452,
+            "prompt_eval_duration": 15666494000,
+            "eval_duration": 8684773000,
+            "prompt_eval_count": 692,
+            "eval_count": 29
+          },
+          "latencyMs": 24517
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Responde que reutiliza o edifício existente, sem reiniciar o fluxo ou afirmar que criou algo."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "brief-import-limit",
+      "topic": "Resposta direta sem oferta genérica",
+      "retrievedGuides": [
+        "import",
+        "network-diagnosis",
+        "floorplans"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 17809,
+        "response": {
+          "reply": "Não, o limite é 200 equipamentos por lote. Divida o ficheiro em lotes menores.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "import",
+              "title": "Importar inventário"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.2",
+          "context": {
+            "lessonIds": [
+              "inventory-import"
+            ],
+            "chars": 1194
+          },
+          "timing": {
+            "total_duration": 17791276227,
+            "load_duration": 2380682,
+            "prompt_eval_duration": 10066760000,
+            "eval_duration": 7608447000,
+            "prompt_eval_count": 659,
+            "eval_count": 28
+          },
+          "latencyMs": 17809
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica o limite e a divisão em lotes de forma breve e natural, sem oferta genérica no fim."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "continue-validated-import",
+      "topic": "Continuar depois da validação",
+      "retrievedGuides": [
+        "import",
+        "floorplans",
+        "mapped-import"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": false,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 14148,
+        "response": {
+          "reply": "Para a importação ficar guardada, tens de aplicar a importação.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "import",
+              "title": "Importar inventário"
+            },
+            {
+              "id": "mapped-import",
+              "title": "Mapear colunas de Excel ou CSV"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.2",
+          "context": {
+            "lessonIds": [
+              "inventory-import"
+            ],
+            "chars": 1300
+          },
+          "timing": {
+            "total_duration": 14136474142,
+            "load_duration": 1165830,
+            "prompt_eval_duration": 9718018000,
+            "eval_duration": 4409334000,
+            "prompt_eval_count": 679,
+            "eval_count": 18
+          },
+          "latencyMs": 14148
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Indica aplicar e aguardar a confirmação. Não manda repetir passos concluídos nem diz que já gravou."
+      },
+      "automaticPassed": false
+    }
+  ],
+  "automaticPassed": false,
+  "inferenceCases": 3,
+  "competencyApproved": false
+}

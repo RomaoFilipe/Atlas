@@ -18,3 +18,21 @@ test('retrieval never copies arbitrary user text into trusted documentation',()=
  assert.equal(relevantGuides('cabo',0).length,0);
  assert.match(assistantKnowledge('xyz'),/Configurar o projeto desde zero/);
 });
+
+test('conversation retrieval follows references but lets an explicit new topic replace the old one',async()=>{
+ const {conversationGuideQuery,quickGuideAnswer}=await import('../public/assistant-knowledge.js');
+ const history=[{role:'user',content:'Como importar CSV inventário?'},{role:'assistant',content:'Resposta'}];
+ assert.ok(relevantGuides(conversationGuideQuery([...history,{role:'user',content:'E depois?'}])).some(g=>g.id==='import'));
+ assert.equal(conversationGuideQuery([...history,{role:'user',content:'Como recuperar um backup?'}]),'Como recuperar um backup?');
+ assert.ok(relevantGuides(conversationGuideQuery([...history,{role:'user',content:'Não encontro esse botão.'}])).some(g=>g.id==='import'));
+ assert.equal(quickGuideAnswer('Como importar CSV?',{hasHistory:true}),null);
+ assert.equal(quickGuideAnswer('Como importar CSV se não funciona?'),null);
+});
+
+test('hosted support continues a documented topic without pretending to use a model',async()=>{
+ const {localSupportFollowUp}=await import('../public/assistant-knowledge.js');
+ const history=[{role:'user',content:'Como importar CSV inventário?'},{role:'assistant',content:'Abre a importação.'}];
+ const result=localSupportFollowUp([...history,{role:'user',content:'Não encontro esse botão.'}]);assert.equal(result.source,'documentation');assert.equal(result.sources[0].id,'import');assert.match(result.reply,/Em que página/);
+ assert.equal(localSupportFollowUp([{role:'user',content:'E depois?'}]),null);
+ assert.equal(localSupportFollowUp([...history,{role:'user',content:'Como recuperar um backup?'}]),null);
+});

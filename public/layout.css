@@ -361,3 +361,18 @@ button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visi
 .chat-diagnosis article strong{color:#e4bd7e}.chat-diagnosis [data-diagnosis-kind=fault] strong{color:#eea99a}
 .chat-diagnosis p{line-height:1.5}.chat-diagnosis small{color:var(--muted);display:block;line-height:1.5}
 .chat-diagnosis button{background:#173346;border:1px solid #3b586a;color:var(--text);border-radius:5px;padding:7px 9px;max-width:100%;white-space:normal;text-align:left}
+
+/* Chat support and request recovery */
+.configuration-chat{width:min(430px,calc(100vw - 32px));height:min(680px,calc(100dvh - 110px))}
+.chat-connection{flex-shrink:0;margin:0;padding:9px 20px;color:#9bbcae;background:#b5e8d806;font-size:11px;border-bottom:1px solid #ffffff08;line-height:1.5}
+.chat-request-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.configuration-chat .chat-request-actions button{background:transparent;border:1px solid #b5e8d833;color:#c4ded4;border-radius:8px;padding:7px 10px;min-height:34px;font:inherit;font-size:11px}
+.configuration-chat [aria-busy=true]{cursor:progress}
+.configuration-chat .chat-message{line-height:1.7;font-size:14px}
+@media(max-width:640px){.configuration-chat{width:calc(100vw - 24px);height:calc(100dvh - 84px)}.chat-connection{padding:8px 16px}}
+
+.chat-project-planning{border:1px solid #b5e8d84d;border-radius:10px;padding:12px;margin:12px 0;overflow-wrap:anywhere;font-size:13px;line-height:1.6}
+.configuration-chat .chat-planning-form{padding:0;display:grid;gap:12px}
+.chat-planning-form label{display:grid;gap:5px}
+.chat-planning-form textarea{box-sizing:border-box;width:100%;min-width:0;resize:vertical;font:inherit;padding:8px}
+.chat-project-planning button{margin:6px 6px 0 0;white-space:normal}

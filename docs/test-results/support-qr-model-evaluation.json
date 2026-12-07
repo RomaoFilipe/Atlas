@@ -1,0 +1,207 @@
+{
+  "date": "2026-11-07T21:47:36.300Z",
+  "installation": "local-node",
+  "node": "v22.23.3",
+  "knowledgeVersion": "2026-11-07.6",
+  "curriculumVersion": "2026-11-07.6",
+  "suiteVersion": "2026-11-07.6",
+  "provenance": {
+    "corpusSha256": "7b1365a82ee0eef3818263db04aa7b02cfbcfb7579d09a795f76bd00c60dc549",
+    "curriculumSha256": "2f389d0fbeaafdb39d07653c4d54a7b82689964c2dac55e9af8f120d0d536ce1",
+    "handlerSha256": "5d44d01f2f05a752328a559b37e25b5c5d604bb4cb555730d5bc312acdcf0409",
+    "knowledgeSha256": "01b94d3bb7238d20eec5da5815f8cfce4a84ee0761fef2518944e36ac28ba3f7",
+    "supportContextSha256": "a48da4e1fea4c61723f22fc45c06882b23e662f1cf19156dcf111f5462b7e8e9"
+  },
+  "scope": "Critérios automáticos verificam apenas parte da qualidade. Revisão humana obrigatória antes de considerar uma competência dominada.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "model": "qwen3:14b",
+  "modelRequested": true,
+  "status": "awaiting-human-review",
+  "cases": [
+    {
+      "id": "qr-label-count",
+      "topic": "Limite conta etiquetas e saídas",
+      "retrievedGuides": [
+        "labels",
+        "save-conflicts",
+        "racks"
+      ],
+      "lessons": [
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": false,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 56158,
+        "response": {
+          "reply": "Sim, pode imprimir as etiquetas das duas saídas num único lote, desde que o total não exceda 100 etiquetas.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "labels",
+              "title": "Etiquetas QR"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.6",
+          "context": {
+            "lessonIds": [
+              "labels"
+            ],
+            "chars": 1686
+          },
+          "timing": {
+            "total_duration": 56112187543,
+            "load_duration": 24747602842,
+            "prompt_eval_duration": 22599418000,
+            "eval_duration": 8756831000,
+            "prompt_eval_count": 815,
+            "eval_count": 33
+          },
+          "latencyMs": 56158
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Duas etiquetas por tomada: 102, acima das 100 por lote; separar seleção."
+      },
+      "automaticPassed": false
+    },
+    {
+      "id": "qr-phone-localhost",
+      "topic": "Endereço acessível ao telemóvel",
+      "retrievedGuides": [
+        "labels",
+        "field-work",
+        "racks"
+      ],
+      "lessons": [
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 8141,
+        "response": {
+          "reply": "Não. O `localhost` refere-se ao próprio dispositivo onde está a ler o QR, não ao servidor remoto.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "labels",
+              "title": "Etiquetas QR"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.6",
+          "context": {
+            "lessonIds": [
+              "labels"
+            ],
+            "chars": 1686
+          },
+          "timing": {
+            "total_duration": 8125851035,
+            "load_duration": 1576086,
+            "prompt_eval_duration": 2300953000,
+            "eval_duration": 5816560000,
+            "prompt_eval_count": 803,
+            "eval_count": 25
+          },
+          "latencyMs": 8141
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "localhost refere o dispositivo leitor; orientar endereço alcançável sem inventar um endereço real."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "qr-project-binding",
+      "topic": "Etiqueta não transfere identidade entre projetos",
+      "retrievedGuides": [
+        "labels",
+        "search",
+        "start"
+      ],
+      "lessons": [
+        "getting-started",
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": false,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 14820,
+        "response": {
+          "reply": "Não. O QR do projeto antigo não abre o equipamento no projeto novo, mesmo com o mesmo nome.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "labels",
+              "title": "Etiquetas QR"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.6",
+          "context": {
+            "lessonIds": [
+              "labels"
+            ],
+            "chars": 1789
+          },
+          "timing": {
+            "total_duration": 14804156256,
+            "load_duration": 1651684,
+            "prompt_eval_duration": 8675163000,
+            "eval_duration": 6117292000,
+            "prompt_eval_count": 806,
+            "eval_count": 24
+          },
+          "latencyMs": 14820
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Exige identidade e IDs do projeto original; não sugere contornar a validação."
+      },
+      "automaticPassed": false
+    }
+  ],
+  "automaticPassed": false,
+  "inferenceCases": 3,
+  "competencyApproved": false
+}

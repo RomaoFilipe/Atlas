@@ -53,3 +53,42 @@ test('nearest-outlet inference sends the target context instead of the entire in
  const result=await call(handler,{model:'local',mode:'configure',context:{devices:[{ref:'device_1',room:'room_1',floor:'floor_1',type:'Posto de trabalho',ports:[{ref:'device_1_port_1',free:true}]},{ref:'device_2',room:'room_2',floor:'floor_1',type:'Switch'}],rooms:[{ref:'room_1',floor:'floor_1'},{ref:'room_2',floor:'floor_1'}],floors:[{ref:'floor_1',site:'site_1'}],sites:[{ref:'site_1'}],selection:'device_1'},messages:[{role:'user',content:'Liga este posto à rede através do ponto de parede compatível mais próximo.'}]});
  assert.equal(result.status,200);const contextMessage=sent.messages.find(m=>m.content.startsWith('Contexto documental anónimo'));const context=JSON.parse(contextMessage.content.slice(contextMessage.content.indexOf('{')));assert.deepEqual(context.devices.map(d=>d.ref),['device_1']);assert.equal(context.rooms.length,1);assert(sent.messages[0].content.includes('connect_nearest_outlet'));
 });
+
+test('follow-up help uses the conversation and reaches the model instead of repeating a static guide',async()=>{
+ let sent;const handler=createChatHandler('http://ollama',{fetcher:async(url,options)=>{if(url.endsWith('/api/tags'))return Response.json({models:[{name:'local'}]});sent=JSON.parse(options.body);return Response.json({message:{content:'Em que passo da importação ficaste?'}});}});
+ const result=await call(handler,{model:'local',messages:[{role:'user',content:'Como importar CSV inventário?'},{role:'assistant',content:'Abre a importação.'},{role:'user',content:'Onde faço isso?'}]});
+ assert.equal(result.status,200);assert.ok(sent);assert.ok(result.data.sources.some(s=>s.id==='import'));assert.match(sent.messages[0].content,/não repitas o mesmo guia/);
+});
+
+test('support conversation receives relevant reviewed lessons without receiving the holdout evaluation prompts',async()=>{
+ let sent;const handler=createChatHandler('http://ollama',{fetcher:async(url,options)=>{if(url.endsWith('/api/tags'))return Response.json({models:[{name:'local'}]});sent=JSON.parse(options.body);return Response.json({message:{content:'Que erro aparece ao importar?'}});}});
+ const result=await call(handler,{model:'local',messages:[{role:'user',content:'Quero importar CSV.'},{role:'assistant',content:'Abre a importação.'},{role:'user',content:'Na importação, uma coluna ausente é igual a um campo vazio?'}]});
+ assert.equal(result.status,200);assert.match(sent.messages[0].content,/Documentação Atlas/);assert.deepEqual(result.data.context.lessonIds,['inventory-import']);assert.match(sent.messages[0].content,/ausentes são preservadas/);assert.ok(!sent.messages[0].content.includes('Tenho 250 linhas para importar.'));assert.equal(result.data.mode,'advice');assert.equal(result.data.actions,undefined);
+});
+
+test('explicit double-outlet QR totals use the shared print limit without a model request or mutation',async()=>{
+ let calls=0;const handler=createChatHandler('http://offline',{fetcher:async()=>{calls++;throw Error('No model expected');}});
+ const result=await call(handler,{mode:'advice',messages:[{role:'user',content:'Tenho 51 tomadas com F1 e F2. Posso imprimir as etiquetas das duas saídas num único lote?'}]});
+ assert.equal(result.status,200);assert.equal(result.data.source,'calculation');assert.equal(result.data.mode,'advice');assert.equal(result.data.actions,undefined);assert.equal(result.data.calculation.labels,102);assert.equal(result.data.calculation.limit,100);assert.match(result.data.reply,/Não cabe/);assert.equal(calls,0);
+});
+
+test('new project planning collects requirements without Ollama or executable actions even in configure mode',async()=>{
+ let requests=0;const handler=createChatHandler('http://offline',{fetcher:async()=>{requests++;throw Error('offline');}});
+ const result=await call(handler,{mode:'configure',messages:[{role:'user',content:'Cria um projeto de raiz'}]});assert.equal(result.status,200);assert.equal(result.data.source,'project-planning');assert.equal(result.data.mode,'advice');assert.deepEqual(result.data.actions,[]);assert.match(result.data.reply,/objetivo/);assert.equal(requests,0);
+});
+
+test('building follow-up retains creation requirements and avoids model latency for missing dimensions',async()=>{
+ const handler=createChatHandler('http://offline',{fetcher:async()=>{throw Error('must not call model');}});
+ const result=await call(handler,{mode:'configure',messages:[{role:'user',content:'faz me um edificio com 4 gabinentes e cada gabinete com 5 computadores e quero 1 gabinete para fazer o data center com 2 bastidores!'},{role:'assistant',content:'Quantos pisos tem o edifício?'},{role:'user',content:'tem so 1 piso'}]});assert.equal(result.status,200);assert.equal(result.data.source,'building-project');assert.deepEqual(result.data.actions,[]);assert.match(result.data.reply,/20 computadores/);assert.match(result.data.reply,/largura/);
+});
+
+test('reviewed requirements reach structured configuration inference and exclude existing project targets',async()=>{
+ let sent;const requirements={objective:'Edifício vazio',locations:'Novo: 24 por 20 metros',floors:'Sem pisos',rooms:'Sem salas',equipment:'Sem equipamentos',constraints:'Sem ligações'};
+ let actions=[{action:'create_building',ref:'new_site',name:'Novo',width:24,depth:20}];
+ const handler=createChatHandler('http://ollama',{fetcher:async(url,options)=>{if(url.endsWith('/api/tags'))return Response.json({models:[{name:'local'}]});sent=JSON.parse(options.body);return Response.json({message:{content:JSON.stringify({reply:'',actions})}});}});
+ const body={model:'local',mode:'configure',messages:[{role:'user',content:'Prepara as alterações.'}],projectBrief:requirements};
+ let result=await call(handler,body);assert.equal(result.status,200);assert.equal(result.data.actions.length,1);assert.equal(sent.format.type,'object');assert.ok(JSON.stringify(sent).includes('24 por 20'));assert.ok(JSON.stringify(sent).includes('Não uses referências existentes'));
+ actions=[{action:'create_room',ref:'new_room',floor:'floor_1',name:'Sala',width:8,depth:6}];assert.equal((await call(handler,body)).status,502);
+ assert.equal((await call(handler,{...body,projectBrief:{...requirements,locations:'por definir'}})).status,400);
+ assert.equal((await call(handler,{...body,mode:'advice'})).status,400);
+});

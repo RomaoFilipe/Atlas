@@ -14,3 +14,17 @@ for(const width of [1280,390])test('project answers stay local, read-only and na
 test('hosted chat explains when the model endpoint is unavailable',async({page})=>{
  await page.route('**/api/assistant/chat',route=>route.fulfill({status:404,body:'Not found'}));await page.goto('/editor.html');await expect(page.locator('#saveBadge')).toContainText(/Guardado|Exemplo/);await page.locator('#openConfigurationChat').click();await page.locator('#configurationChatPrompt').fill('Ajuda-me a planear uma infraestrutura para um novo armazém.');await page.getByRole('button',{name:'Enviar mensagem',exact:true}).click();await expect(page.locator('[data-status]')).toContainText('O modelo de IA não está ligado nesta instalação');await expect(page.locator('[data-status]')).not.toContainText('JSON');
 });
+
+test('hosted support keeps the topic and offers message recovery on failure',async({page})=>{
+ await page.route('**/api/assistant/chat',route=>route.fulfill({status:404,body:'Not found'}));await page.goto('/editor.html');await expect(page.locator('#saveBadge')).toContainText(/Guardado|Exemplo/);await page.locator('#openConfigurationChat').click();
+ await expect(page.locator('[data-connection]')).toContainText('Ajuda local disponível');
+ const ask=async text=>{await page.locator('#configurationChatPrompt').fill(text);await page.getByRole('button',{name:'Enviar mensagem',exact:true}).click();};
+ await ask('Como importar CSV inventário?');await expect(page.locator('.chat-message-assistant').last()).toContainText('Importar');
+ await ask('Não encontro esse botão.');await expect(page.locator('.chat-message-assistant').last()).toContainText('Em que página');await expect(page.locator('.chat-message-assistant').last()).toContainText('Importar');
+ await ask('Ajuda-me a planear uma infraestrutura para um novo armazém.');await expect(page.locator('[data-retry]')).toBeVisible();await page.locator('#configurationChatPrompt').fill('');await page.locator('[data-retry]').click();await expect(page.locator('#configurationChatPrompt')).toHaveValue('Ajuda-me a planear uma infraestrutura para um novo armazém.');
+});
+
+test('a pending model request can be cancelled while preserving a draft',async({page})=>{
+ await page.route('**/api/assistant/chat',async route=>{if(route.request().method()==='GET')return route.fulfill({json:{models:['local']}});await new Promise(resolve=>setTimeout(resolve,3000));await route.fulfill({json:{reply:'Resposta tardia.'}}).catch(()=>{});});
+ await page.goto('/editor.html');await expect(page.locator('#saveBadge')).toContainText(/Guardado|Exemplo/);await page.locator('#openConfigurationChat').click();await expect(page.locator('[data-connection]')).toContainText('IA ligada');await page.locator('#configurationChatPrompt').fill('Ajuda-me a planear uma infraestrutura para um armazém.');await page.getByRole('button',{name:'Enviar mensagem',exact:true}).click();await expect(page.locator('[data-stop]')).toBeVisible();await page.locator('#configurationChatPrompt').fill('Rascunho seguinte');await page.locator('[data-stop]').click();await expect(page.locator('[data-status]')).toContainText('Pedido cancelado');await expect(page.locator('#configurationChatPrompt')).toHaveValue('Rascunho seguinte');await expect(page.getByRole('button',{name:'Enviar mensagem',exact:true})).toBeEnabled();
+});

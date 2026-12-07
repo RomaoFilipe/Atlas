@@ -1,0 +1,626 @@
+{
+  "date": "2026-11-07",
+  "installation": "local-checkout",
+  "knowledgeVersion": "2026-11-07.6",
+  "scope": "Inventário de 40 tópicos de ajuda. Fontes mapeadas; cobertura parcial e diferenças de instalação registadas.",
+  "features": [
+    {
+      "id": "start",
+      "title": "Configurar o projeto desde zero",
+      "group": "Primeiros passos",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/configuration-guide.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false,
+      "runtimeCoverage": {
+        "status": "partial",
+        "installation": "local-node-temporary-sqlite",
+        "evidence": "docs/test-results/support-browser-paths.json",
+        "scenarios": [
+          "Edifício com dois pisos e duas salas, incluindo piso sem salas",
+          "Erro de pisos duplicados, correção e rascunho ao mudar quantidade",
+          "Persistência após recarregar, em 1280 e 390 px"
+        ],
+        "pending": "Não confirma todos os limites, papéis de utilizador ou aprovação do modelo."
+      }
+    },
+    {
+      "id": "network-diagnosis",
+      "title": "Explicar porque um equipamento não tem rede",
+      "group": "Infraestrutura",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/network-diagnosis.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "interfaces",
+      "title": "Configurar interfaces, VLANs e diagnóstico dos cabos",
+      "group": "Infraestrutura",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/interface-configuration.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "multi-client",
+      "title": "Alternar entre clientes na mesma conta",
+      "group": "Administração e assistente",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/clients-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false,
+      "runtimeCoverage": {
+        "status": "partial",
+        "installation": "local-node-temporary-sqlite",
+        "evidence": "docs/test-results/support-account-browser-paths.json",
+        "scenarios": [
+          "Ativar contas conserva o projeto local, em 1280 e 390 px",
+          "Credenciais erradas não iniciam sessão; logout volta a exigir login",
+          "Registo cria organização isolada mesmo com domínio de email igual",
+          "Seleção vazia concede zero unidades; seleção de LIS não expõe POR ou ficheiros privados",
+          "Leitor comunica pedido autorizado mas não altera infraestrutura nem gere contas",
+          "Editor e leitor mantêm papéis diferentes por cliente e separador",
+          "Revogação de um cliente preserva os acessos restantes",
+          "Reinício perde sessão, conserva dados e permite novo login",
+          "Não é possível despromover o último administrador nem limitar as suas unidades"
+        ],
+        "pending": "Não valida produção, todos os limites/permissões, oito horas de expiração no navegador ou domínio geral do modelo."
+      }
+    },
+    {
+      "id": "recurring-maintenance",
+      "title": "Agendar manutenção recorrente",
+      "group": "Operação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/maintenance-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "task-checklists",
+      "title": "Usar checklists com evidências",
+      "group": "Operação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/checklists-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "offline-field",
+      "title": "Trabalhar sem ligação e sincronizar",
+      "group": "Operação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/offline-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "notifications",
+      "title": "Escolher notificações dentro do Atlas",
+      "group": "Operação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/notifications-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "delivery-acceptance",
+      "title": "Pedir confirmação de uma entrega",
+      "group": "Documentação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/deliveries-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "mapped-import",
+      "title": "Mapear colunas de Excel ou CSV",
+      "group": "Inventário",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/guided-import-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false,
+      "runtimeCoverage": {
+        "status": "partial",
+        "installation": "local-node-temporary-sqlite",
+        "evidence": "docs/test-results/support-browser-paths.json",
+        "scenarios": [
+          "Adição com validação atómica e revisão sem escrita",
+          "Atualização por série/ID; coluna ausente e campo vazio",
+          "Conflito e revalidação sem perder linhas",
+          "Troca de CSV e ficheiro acima do limite",
+          "Ficheiro com leitura lenta não substitui seleção recente",
+          "Pré-requisito de sala"
+        ],
+        "pending": "Não confirma todos os limites, papéis de utilizador ou aprovação do modelo."
+      }
+    },
+    {
+      "id": "customer-tasks",
+      "title": "Comunicar um problema e acompanhar uma tarefa",
+      "group": "Operação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/tasks-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "customer-portal",
+      "title": "Consultar o portal do cliente",
+      "group": "Administração e assistente",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/portal-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "guided-room",
+      "title": "Preparar uma sala por formulário",
+      "group": "Primeiros passos",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/prepare-room-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "field-work",
+      "title": "Registar trabalho no telemóvel",
+      "group": "Operação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/equipment.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "customer-delivery",
+      "title": "Preparar o relatório de entrega",
+      "group": "Documentação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/delivery-page.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "save-conflicts",
+      "title": "Rever alterações de duas sessões",
+      "group": "Documentação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/conflict-review.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "spaces",
+      "title": "Criar edifícios, pisos e salas",
+      "group": "Primeiros passos",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/building-setup.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false,
+      "runtimeCoverage": {
+        "status": "partial",
+        "installation": "local-node-temporary-sqlite",
+        "evidence": "docs/test-results/support-browser-paths.json",
+        "scenarios": [
+          "Edifício com dois pisos e duas salas, incluindo piso sem salas",
+          "Erro de pisos duplicados, correção e rascunho ao mudar quantidade",
+          "Persistência após recarregar, em 1280 e 390 px"
+        ],
+        "pending": "Não confirma todos os limites, papéis de utilizador ou aprovação do modelo."
+      }
+    },
+    {
+      "id": "equipment",
+      "title": "Equipar uma sala",
+      "group": "Inventário",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/plan-equipment.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "cabling",
+      "title": "Documentar ligações e seguir cabos",
+      "group": "Infraestrutura",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/cabling-ui.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "racks",
+      "title": "Instalar num bastidor",
+      "group": "Infraestrutura",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/rack-visuals.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "networks",
+      "title": "Registar redes e VLANs",
+      "group": "Infraestrutura",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/interface-configuration.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "organization",
+      "title": "Configurar empresa e unidades",
+      "group": "Primeiros passos",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/organization.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "import",
+      "title": "Importar inventário",
+      "group": "Inventário",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/equipment-import.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false,
+      "runtimeCoverage": {
+        "status": "partial",
+        "installation": "local-node-temporary-sqlite",
+        "evidence": "docs/test-results/support-browser-paths.json",
+        "scenarios": [
+          "Adição com validação atómica e revisão sem escrita",
+          "Atualização por série/ID; coluna ausente e campo vazio",
+          "Conflito e revalidação sem perder linhas",
+          "Troca de CSV e ficheiro acima do limite",
+          "Ficheiro com leitura lenta não substitui seleção recente",
+          "Pré-requisito de sala"
+        ],
+        "pending": "Não confirma todos os limites, papéis de utilizador ou aprovação do modelo."
+      }
+    },
+    {
+      "id": "history",
+      "title": "Recuperar uma alteração",
+      "group": "Documentação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/history-ui.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "templates",
+      "title": "Reutilizar uma sala",
+      "group": "Infraestrutura",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/room-templates.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "review",
+      "title": "Rever pendências",
+      "group": "Operação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/operations.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "runtime",
+      "title": "Arrancar a aplicação e o assistente local",
+      "group": "Administração e assistente",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "scripts/start.mjs",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "floorplans",
+      "title": "Importar e calibrar uma planta",
+      "group": "Primeiros passos",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/features.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "records",
+      "title": "Anexos, manutenção e intervenções",
+      "group": "Inventário",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/equipment-records.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "backups",
+      "title": "Exportar e restaurar um backup",
+      "group": "Documentação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/secure-files.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "exports",
+      "title": "Dossier e exportações",
+      "group": "Documentação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/features.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "workflows",
+      "title": "Reparação, endereçamento e planos por etapas",
+      "group": "Administração e assistente",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/assistant-task-runner.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "actions",
+      "title": "Inserir e configurar pelo chat",
+      "group": "Administração e assistente",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/assistant-actions.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "search",
+      "title": "Pesquisar e localizar equipamentos",
+      "group": "Inventário",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/assistant-project.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "simulation",
+      "title": "Simular falhas de equipamentos e cabos",
+      "group": "Infraestrutura",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/features.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false
+    },
+    {
+      "id": "labels",
+      "title": "Etiquetas QR",
+      "group": "Documentação",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/asset-labels.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false,
+      "evidenceSources": [
+        "public/asset-labels.js",
+        "public/model.js",
+        "public/app.js",
+        "worker/index.js",
+        "tests/asset-labels.test.mjs"
+      ],
+      "runtimeCoverage": {
+        "status": "partial",
+        "installation": "local-node-temporary-sqlite",
+        "evidence": "docs/test-results/support-qr-summary.json",
+        "scenarios": [
+          "Novo endereço QR abre o editor e a ficha vinculada",
+          "QR antigo da raiz é encaminhado para o editor",
+          "As duas leituras por URL não alteram o projeto"
+        ],
+        "pending": [
+          "Impressão, ativação/gravação, filtros e modos no navegador",
+          "Câmara/leitor ótico e impressão física",
+          "Permissões no percurso QR e produção"
+        ]
+      }
+    },
+    {
+      "id": "account-registration",
+      "title": "Registo e ativação de contas locais",
+      "group": "Administração e assistente",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "scripts/auth.mjs",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false,
+      "installation": "local-node",
+      "evidenceSources": [
+        "scripts/auth.mjs",
+        "scripts/registration-page.mjs",
+        "scripts/accounts.mjs"
+      ],
+      "runtimeCoverage": {
+        "status": "partial",
+        "installation": "local-node-temporary-sqlite",
+        "evidence": "docs/test-results/support-account-browser-paths.json",
+        "scenarios": [
+          "Ativar contas conserva o projeto local, em 1280 e 390 px",
+          "Credenciais erradas não iniciam sessão; logout volta a exigir login",
+          "Registo cria organização isolada mesmo com domínio de email igual",
+          "Seleção vazia concede zero unidades; seleção de LIS não expõe POR ou ficheiros privados",
+          "Leitor comunica pedido autorizado mas não altera infraestrutura nem gere contas",
+          "Editor e leitor mantêm papéis diferentes por cliente e separador",
+          "Revogação de um cliente preserva os acessos restantes",
+          "Reinício perde sessão, conserva dados e permite novo login",
+          "Não é possível despromover o último administrador nem limitar as suas unidades"
+        ],
+        "pending": "Não valida produção, todos os limites/permissões, oito horas de expiração no navegador ou domínio geral do modelo."
+      }
+    },
+    {
+      "id": "account-session",
+      "title": "Login e palavras-passe locais",
+      "group": "Administração e assistente",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "scripts/auth.mjs",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false,
+      "installation": "local-node",
+      "evidenceSources": [
+        "scripts/auth.mjs",
+        "scripts/accounts.mjs",
+        "scripts/registration-page.mjs"
+      ],
+      "runtimeCoverage": {
+        "status": "partial",
+        "installation": "local-node-temporary-sqlite",
+        "evidence": "docs/test-results/support-account-browser-paths.json",
+        "scenarios": [
+          "Ativar contas conserva o projeto local, em 1280 e 390 px",
+          "Credenciais erradas não iniciam sessão; logout volta a exigir login",
+          "Registo cria organização isolada mesmo com domínio de email igual",
+          "Seleção vazia concede zero unidades; seleção de LIS não expõe POR ou ficheiros privados",
+          "Leitor comunica pedido autorizado mas não altera infraestrutura nem gere contas",
+          "Editor e leitor mantêm papéis diferentes por cliente e separador",
+          "Revogação de um cliente preserva os acessos restantes",
+          "Reinício perde sessão, conserva dados e permite novo login",
+          "Não é possível despromover o último administrador nem limitar as suas unidades"
+        ],
+        "pending": "Não valida produção, todos os limites/permissões, oito horas de expiração no navegador ou domínio geral do modelo."
+      }
+    },
+    {
+      "id": "account-permissions",
+      "title": "Papéis e permissões por unidade",
+      "group": "Administração e assistente",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "scripts/auth.mjs",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false,
+      "installation": "local-node",
+      "evidenceSources": [
+        "scripts/auth.mjs",
+        "scripts/accounts.mjs",
+        "public/account-units.js",
+        "public/unit-access.js",
+        "public/client-context.js",
+        "worker/access.js",
+        "public/service-model.js"
+      ],
+      "runtimeCoverage": {
+        "status": "partial",
+        "installation": "local-node-temporary-sqlite",
+        "evidence": "docs/test-results/support-account-browser-paths.json",
+        "scenarios": [
+          "Ativar contas conserva o projeto local, em 1280 e 390 px",
+          "Credenciais erradas não iniciam sessão; logout volta a exigir login",
+          "Registo cria organização isolada mesmo com domínio de email igual",
+          "Seleção vazia concede zero unidades; seleção de LIS não expõe POR ou ficheiros privados",
+          "Leitor comunica pedido autorizado mas não altera infraestrutura nem gere contas",
+          "Editor e leitor mantêm papéis diferentes por cliente e separador",
+          "Revogação de um cliente preserva os acessos restantes",
+          "Reinício perde sessão, conserva dados e permite novo login",
+          "Não é possível despromover o último administrador nem limitar as suas unidades"
+        ],
+        "pending": "Não valida produção, todos os limites/permissões, oito horas de expiração no navegador ou domínio geral do modelo."
+      }
+    },
+    {
+      "id": "wan-circuits",
+      "title": "Circuitos WAN e ligações entre filiais",
+      "group": "Infraestrutura",
+      "guideSource": "public/assistant-knowledge.js",
+      "implementationSource": "public/wan.js",
+      "sourceMapped": true,
+      "runtimeVerified": false,
+      "modelApproved": false,
+      "evidenceSources": [
+        "public/wan.js",
+        "public/model.js",
+        "public/features.js",
+        "tests/wan.test.mjs"
+      ],
+      "runtimeCoverage": {
+        "status": "partial",
+        "installation": "local-node-temporary-sqlite",
+        "evidence": "docs/test-results/support-wan-browser-paths.json",
+        "scenarios": [
+          "Criação virtual e ficha em 1280 e 390 px",
+          "Locais iguais rejeitados sem criar ligação; correção permite continuar",
+          "Capacidade negativa rejeitada e capacidade opcional vazia conservada como null",
+          "Alternativo só lista principal do mesmo par de locais; principal por identificar é permitido",
+          "Editar cabo conserva ficha WAN e portas; retirar ficha conserva a ligação",
+          "Filtros preservam extremo remoto e SVG corresponde à vista filtrada",
+          "Diagrama com 28 locais mostra 24 e lista mantém 27 circuitos em páginas de 20 e 7",
+          "Eliminar principal na lista de cabos conserva alternativo com referência limpa"
+        ],
+        "pending": [
+          "Não cobre criação de cobre/fibra desde zero nem todos os limites numéricos",
+          "Projeto local sem contas; não revalida permissões por unidade ou instalação alojada",
+          "Não executa o modelo ou comandos na rede real"
+        ]
+      }
+    }
+  ],
+  "additionalCoverage": [
+    {
+      "id": "registration-login",
+      "sources": [
+        "scripts/auth.mjs",
+        "scripts/registration-page.mjs",
+        "public/registration.js"
+      ],
+      "status": "source-reviewed-lessons-added-browser-scenarios-passed",
+      "evidence": "docs/agent-training/accounts-and-access.md"
+    },
+    {
+      "id": "account-permissions",
+      "sources": [
+        "scripts/accounts.mjs",
+        "worker/access.js",
+        "public/account-units.js"
+      ],
+      "status": "source-reviewed-lessons-added-browser-scenarios-passed",
+      "evidence": "docs/agent-training/accounts-and-access.md"
+    },
+    {
+      "id": "wan-circuits",
+      "sources": [
+        "docs/wan-labels.md"
+      ],
+      "status": "source-reviewed-lesson-added-browser-scenarios-passed",
+      "evidence": "docs/agent-training/wan-circuits.md"
+    }
+  ]
+}

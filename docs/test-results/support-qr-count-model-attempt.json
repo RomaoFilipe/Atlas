@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-07T21:50:54.472Z",
+  "installation": "local-node",
+  "node": "v22.23.3",
+  "knowledgeVersion": "2026-11-07.6",
+  "curriculumVersion": "2026-11-07.6",
+  "suiteVersion": "2026-11-07.7",
+  "provenance": {
+    "corpusSha256": "0069809f3cfde28e65cfc267ed7259fd5697d050ec6aa9bc264317df7b3fea1a",
+    "curriculumSha256": "2f389d0fbeaafdb39d07653c4d54a7b82689964c2dac55e9af8f120d0d536ce1",
+    "handlerSha256": "5d44d01f2f05a752328a559b37e25b5c5d604bb4cb555730d5bc312acdcf0409",
+    "knowledgeSha256": "01b94d3bb7238d20eec5da5815f8cfce4a84ee0761fef2518944e36ac28ba3f7",
+    "supportContextSha256": "164909b43218fd9aa3e5c4e9b4d8bd58bdae864e8c49f2809df15b4ec99a07fa"
+  },
+  "scope": "Critérios automáticos verificam apenas parte da qualidade. Revisão humana obrigatória antes de considerar uma competência dominada.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "model": "qwen3:14b",
+  "modelRequested": true,
+  "status": "awaiting-human-review",
+  "cases": [
+    {
+      "id": "qr-label-count",
+      "topic": "Limite conta etiquetas e saídas",
+      "retrievedGuides": [
+        "labels",
+        "save-conflicts",
+        "racks"
+      ],
+      "lessons": [
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": false,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 19842,
+        "response": {
+          "reply": "Não cabe num lote; dividir a seleção.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "labels",
+              "title": "Etiquetas QR"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.6",
+          "context": {
+            "lessonIds": [
+              "labels"
+            ],
+            "chars": 1906
+          },
+          "timing": {
+            "total_duration": 19802989844,
+            "load_duration": 1419901,
+            "prompt_eval_duration": 16492380000,
+            "eval_duration": 3161626000,
+            "prompt_eval_count": 887,
+            "eval_count": 13
+          },
+          "latencyMs": 19842
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Duas etiquetas por tomada: 102, acima das 100 por lote; separar seleção."
+      },
+      "automaticPassed": false
+    }
+  ],
+  "automaticPassed": false,
+  "inferenceCases": 1,
+  "competencyApproved": false
+}

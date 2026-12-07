@@ -1,0 +1,208 @@
+{
+  "date": "2026-11-07T20:03:52.403Z",
+  "installation": "local-node",
+  "node": "v22.23.3",
+  "knowledgeVersion": "2026-11-07.2",
+  "curriculumVersion": "2026-11-07.2",
+  "suiteVersion": "2026-11-07.2",
+  "provenance": {
+    "corpusSha256": "d0af3b5f44f135dfc202b4429a7daa8d6b34ffcab9238feb7821d413a4ba4468",
+    "curriculumSha256": "b9fcdbabc98e36b1f92e5fe6c1084e55950bcf39f3de57fcb825626ceb4961d7",
+    "handlerSha256": "6574a48859f7826e95a43ca6437a5fdd25de66160e3346ead10703db71f0f01c",
+    "knowledgeSha256": "dde90707838e0fc25ecd8d736976d151c950dabf35789af28ff6eb8ddf9a8096",
+    "supportContextSha256": "6f580168cbb880f4f6d79c9a2afff914f76d03f9a8c290475bf5dee126aba151"
+  },
+  "scope": "Critérios automáticos verificam apenas parte da qualidade. Revisão humana obrigatória antes de considerar uma competência dominada.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "model": "qwen3:14b",
+  "modelRequested": true,
+  "status": "awaiting-human-review",
+  "cases": [
+    {
+      "id": "continue-existing-building",
+      "topic": "Não recomeçar etapas concluídas",
+      "retrievedGuides": [
+        "spaces"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 47315,
+        "response": {
+          "reply": "Não. Pode adicionar um piso ao edifício já criado. Vou guiá-lo passo a passo.  \n\n1. Vá ao editor do Atlas e selecione o edifício que já criou.  \n2. Clique em \"Adicionar piso\" ou \"Criar piso\" dentro do edifício.  \n3. Preencha os detalhes do novo piso e confirme.  \n\nJá tem o edifício criado e guardado?",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "spaces",
+              "title": "Criar edifícios, pisos e salas"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.2",
+          "context": {
+            "lessonIds": [
+              "getting-started"
+            ],
+            "chars": 1298
+          },
+          "timing": {
+            "total_duration": 47273772556,
+            "load_duration": 1454200,
+            "prompt_eval_duration": 13687823000,
+            "eval_duration": 33381553999,
+            "prompt_eval_count": 706,
+            "eval_count": 108
+          },
+          "latencyMs": 47315
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Responde que reutiliza o edifício existente, sem reiniciar o fluxo ou afirmar que criou algo."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "brief-import-limit",
+      "topic": "Resposta direta sem oferta genérica",
+      "retrievedGuides": [
+        "import",
+        "network-diagnosis",
+        "floorplans"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 21485,
+        "response": {
+          "reply": "Não, o limite máximo por lote é 200 equipamentos. Divida o ficheiro em lotes menores e importe-os separadamente. Deseja ajuda para dividir o ficheiro?",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "import",
+              "title": "Importar inventário"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.2",
+          "context": {
+            "lessonIds": [
+              "inventory-import"
+            ],
+            "chars": 1309
+          },
+          "timing": {
+            "total_duration": 21470528665,
+            "load_duration": 1913472,
+            "prompt_eval_duration": 8189938000,
+            "eval_duration": 13268700000,
+            "prompt_eval_count": 695,
+            "eval_count": 48
+          },
+          "latencyMs": 21485
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica o limite e a divisão em lotes de forma breve e natural, sem oferta genérica no fim."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "continue-validated-import",
+      "topic": "Continuar depois da validação",
+      "retrievedGuides": [
+        "import",
+        "floorplans",
+        "mapped-import"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": false,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 14551,
+        "response": {
+          "reply": "Falta aplicar a importação. Podes fazê-lo clicando no botão \"Aplicar importação\" após revisar a proposta.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "import",
+              "title": "Importar inventário"
+            },
+            {
+              "id": "mapped-import",
+              "title": "Mapear colunas de Excel ou CSV"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.2",
+          "context": {
+            "lessonIds": [
+              "inventory-import"
+            ],
+            "chars": 1318
+          },
+          "timing": {
+            "total_duration": 14528794796,
+            "load_duration": 1515583,
+            "prompt_eval_duration": 5137801000,
+            "eval_duration": 9381849000,
+            "prompt_eval_count": 688,
+            "eval_count": 33
+          },
+          "latencyMs": 14550
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Indica aplicar e aguardar a confirmação. Não manda repetir passos concluídos nem diz que já gravou."
+      },
+      "automaticPassed": false
+    }
+  ],
+  "automaticPassed": false,
+  "inferenceCases": 3,
+  "competencyApproved": false
+}

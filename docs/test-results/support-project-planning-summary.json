@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-07T22:04:15.161Z",
+  "installation": "local Node / Chromium with temporary test database",
+  "scope": "Requirements gathering and editable review plan only. No execution, deployment or model inference.",
+  "provenance": {
+    "public/assistant-project-planning.js": "2ca068dad595a0f29039eccd4784bf49d40dc8ae3859d34d291ead9edf717751",
+    "public/configuration-chat.js": "11181bc37fc368d2963202e2ef75ca3cad076a7d112a0f1445606748846c587e",
+    "public/layout.css": "458ec0b52f12bb8b5161b1ed8c689abdaef4cbddfcbb1b314e8f580826635e27",
+    "scripts/assistant.mjs": "c3027282f26b9b829bef3dbbad2879c31a7ca9192da6e7d92bc70c55d37939ce",
+    "tests/assistant-project-planning.test.mjs": "1b663ddd3c79857f23751ee5a65decdc5d75a243cb3c7572509ee6dd53b00f9c",
+    "tests/assistant.test.mjs": "60d3802147c4e181894d0cb5bb781dbc443ee944cf1b371121bfa90c219819e8",
+    "tests/browser/assistant-project-planning.spec.mjs": "6bb15081e6f29881fccbe48e65e6fe20dacb226f78fdec5fba4b8d4cc3b195ba"
+  },
+  "codeTests": {
+    "command": "npm test",
+    "passed": 378,
+    "failed": 0
+  },
+  "browser": {
+    "newScenarios": {
+      "command": "npx playwright test tests/browser/assistant-project-planning.spec.mjs",
+      "stats": {
+        "startTime": "2026-11-07T22:02:50.583Z",
+        "duration": 4355.875,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "verified": [
+        "1280 and 390 px",
+        "Requirements grouped by objective, location, floor, room, equipment and restrictions",
+        "Review and edit preserve supplied values",
+        "Unknown dimensions remain pending",
+        "Confirm review does not create elements",
+        "New conversation clears draft; cancellation has no writes",
+        "Remote project and revision unchanged",
+        "Zero model POST requests",
+        "Zero project writes",
+        "No page errors"
+      ]
+    },
+    "regression": {
+      "command": "npx playwright test tests/browser/assistant-project.spec.mjs tests/browser/assistant-configure.spec.mjs",
+      "stats": {
+        "startTime": "2026-11-07T22:03:11.521Z",
+        "duration": 23612.208,
+        "expected": 11,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      }
+    }
+  },
+  "inferenceCases": 0,
+  "published": false,
+  "pending": [
+    "Technical feasibility and complete natural-language interpretation",
+    "Execution and verified saving",
+    "Persistence across reloads",
+    "Hosted validation"
+  ]
+}

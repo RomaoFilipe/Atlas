@@ -20,3 +20,12 @@ export function verifyAgentPlan(project,plan){
  return {verified:true,links:(plan.expectedLinks||[]).length,interfaces:(plan.expectedInterfaces||[]).length};
 }
 export function agentReport(plan){return {steps:plan.steps||[],checks:plan.checks||[],warnings:plan.warnings||[],diagnoses:(plan.toolResults||[]).filter(r=>r.diagnosis).map(r=>r.diagnosis),tools:(plan.toolResults||[]).map(r=>({tool:r.tool,summary:r.summary,checks:r.checks||[]}))};}
+
+
+// Simulate each bounded stage, then offer one atomic editor change and one undo.
+export function prepareAgentStages(project,stages,snapshot){
+ if(!Array.isArray(stages)||!stages.length||stages.length>8)throw Error('Etapas inválidas.');
+ let virtual=project,refs=snapshot.refs;const plans=[];
+ for(const stage of stages){const result=prepareAgentPlan(virtual,stage.actions,{...snapshot,project:virtual,refs:new Map(refs)});plans.push(result);virtual=result.project;refs=result.bindings;}
+ return {...plans.at(-1),project:virtual,changed:JSON.stringify(project)!==JSON.stringify(virtual),descriptions:plans.flatMap((p,i)=>[stages[i].label,...p.descriptions]),steps:plans.flatMap(p=>p.steps).map((step,i)=>({...step,number:i+1})),checks:[...new Set(plans.flatMap(p=>p.checks))],warnings:plans.flatMap(p=>p.warnings),expectedLinks:plans.flatMap(p=>p.expectedLinks),expectedInterfaces:plans.flatMap(p=>p.expectedInterfaces),toolResults:plans.flatMap(p=>p.toolResults)};
+}

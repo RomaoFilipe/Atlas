@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-07T20:38:55.236Z",
+  "installation": "local-node-temporary-sqlite",
+  "scope": "Sete percursos Chromium com contas e projetos sintéticos em servidor isolado por teste. Não executa Ollama nem valida produção ou todos os mecanismos de segurança.",
+  "provenance": {
+    "scripts/auth.mjs": "29de0635da6c4dd715930eb989ee6bbd08fb51b9b7622d59318d886c88d79db6",
+    "scripts/accounts.mjs": "0c438a267d727d412d1f2a1672643a68827ed5c21606e4dbed2c67ba5bcfae00",
+    "public/client-context.js": "43ba1b75c1980f2af72d87ddc62020c76c69d5c9badd40d0081526feca6a122a",
+    "public/account-units.js": "7f2074cba3cfc42d6435802f339976fafba8fc1cb7f30b83cfd97a8d7aeb1670",
+    "public/unit-access.js": "7ae1f2545da5885c3e02b57cac98cdca0b3cc9e9a91db98a412411537aa8d396",
+    "tests/browser/support-account-paths.spec.mjs": "8cf5f1dcc0077488ea14fdbc36cd0bc6c4d5709eb2d94db3cd1bb5c2f8889c47",
+    "tests/helpers/auth-browser-site.mjs": "c5760df8e7f36500d8250570751b2f6f32db14325bf8438566876240e3eb7c13"
+  },
+  "browser": {
+    "name": "Chromium",
+    "stats": {
+      "startTime": "2026-11-07T20:37:11.094Z",
+      "duration": 13831.673999999999,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "activate accounts, recover login error and log out without losing the local project at 1280px",
+        "file": "support-account-paths.spec.mjs",
+        "line": 10,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2456
+          }
+        ]
+      },
+      {
+        "title": "activate accounts, recover login error and log out without losing the local project at 390px",
+        "file": "support-account-paths.spec.mjs",
+        "line": 10,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 1685
+          }
+        ]
+      },
+      {
+        "title": "registration creates a separate organization even with the same email domain and preserves the existing project",
+        "file": "support-account-paths.spec.mjs",
+        "line": 17,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 819
+          }
+        ]
+      },
+      {
+        "title": "empty unit scope grants nothing, then a selected unit permits a reader incident but not infrastructure edits",
+        "file": "support-account-paths.spec.mjs",
+        "line": 25,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 1877
+          }
+        ]
+      },
+      {
+        "title": "client switching preserves another tab role and revoking one client preserves the remaining access",
+        "file": "support-account-paths.spec.mjs",
+        "line": 35,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3107
+          }
+        ]
+      },
+      {
+        "title": "a server restart requires login again and preserves the saved project",
+        "file": "support-account-paths.spec.mjs",
+        "line": 46,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2309
+          }
+        ]
+      },
+      {
+        "title": "account UI cannot demote the last administrator or restrict its units",
+        "file": "support-account-paths.spec.mjs",
+        "line": 50,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 810
+          }
+        ]
+      }
+    ]
+  },
+  "codeChecks": {
+    "command": "npm test",
+    "passed": 367,
+    "failed": 0
+  },
+  "issues": [
+    {
+      "id": "account-client-context",
+      "reproduced": "Conta?client=other-client mostrava o cliente correto no HTML, mas os pedidos do formulário usavam o cliente anteriormente fixado no separador. O papel esperado era reader e aparecia editor.",
+      "fix": "O cliente explícito válido na rota Conta passa a fixar o contexto das APIs desse documento. Outros separadores conservam o seu contexto."
+    },
+    {
+      "id": "revoked-client-selector-bootstrap",
+      "reproduced": "Depois da revogação do cliente ativo, unit-access.js era redirecionado para HTML; o módulo necessário à página Clientes não carregava e a escolha de outro cliente ficava bloqueada.",
+      "fix": "O módulo estático sem dados foi incluído nas dependências permitidas para recuperação da seleção de cliente. As APIs de dados continuam a exigir acesso."
+    }
+  ],
+  "verifiedBoundaries": [
+    "Ativar contas conserva o projeto local, em 1280 e 390 px",
+    "Credenciais erradas não iniciam sessão; logout volta a exigir login",
+    "Registo cria organização isolada mesmo com domínio de email igual",
+    "Seleção vazia concede zero unidades; seleção de LIS não expõe POR ou ficheiros privados",
+    "Leitor comunica pedido autorizado mas não altera infraestrutura nem gere contas",
+    "Editor e leitor mantêm papéis diferentes por cliente e separador",
+    "Revogação de um cliente preserva os acessos restantes",
+    "Reinício perde sessão, conserva dados e permite novo login",
+    "Não é possível despromover o último administrador nem limitar as suas unidades"
+  ],
+  "modelInference": false,
+  "competencyApproved": false,
+  "published": false
+}

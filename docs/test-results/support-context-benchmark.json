@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-07T19:49:09.488Z",
+  "model": "qwen3:14b",
+  "status": "completed",
+  "scope": "Comparação sequencial no mesmo modelo e máquina. Ordem explícita; cache e carga podem influenciar tempos. Caracteres não equivalem a tokens.",
+  "cases": [
+    {
+      "id": "import-size",
+      "systemChars": {
+        "before": 5855,
+        "after": 1804,
+        "reduction": 0.6918872758326218
+      },
+      "runs": [
+        {
+          "variant": "before",
+          "status": 200,
+          "latencyMs": 11006,
+          "payloadSha256": "8fe8c59e8af17841b00e80ea63a1817b7534ad98cf7c5716e250003c73b9c1b0",
+          "loadedBefore": [
+            {
+              "name": "qwen3:14b",
+              "size_vram": 0
+            }
+          ],
+          "reply": "Não, o limite máximo por lote é 200 equipamentos. Deverás dividir o ficheiro em dois lotes, importando-os separadamente.",
+          "timing": {
+            "total_duration": 11001363126,
+            "load_duration": 1451515,
+            "prompt_eval_duration": 352970000,
+            "eval_duration": 10173045000,
+            "prompt_eval_count": 1639,
+            "eval_count": 37
+          },
+          "checks": {
+            "answer": true,
+            "readOnly": true,
+            "expectedContent": true,
+            "noClaimedExecution": true
+          },
+          "automaticPassed": true
+        },
+        {
+          "variant": "after",
+          "status": 200,
+          "latencyMs": 30618,
+          "payloadSha256": "891b83604581a7bdb909d3a27a3cb2e6db91c1d726c54f79cc2b42d3b8e02d01",
+          "loadedBefore": [
+            {
+              "name": "qwen3:14b",
+              "size_vram": 0
+            }
+          ],
+          "reply": "Não, o limite é de 200 equipamentos por lote. Deves dividir a tua importação em **dois lotes**, com **200** e **50** equipamentos, respetivamente.  \n\nQuer tens ajuda para preparar os ficheiros?",
+          "timing": {
+            "total_duration": 30614970857,
+            "load_duration": 1461479,
+            "prompt_eval_duration": 13163933000,
+            "eval_duration": 17218299000,
+            "prompt_eval_count": 621,
+            "eval_count": 64
+          },
+          "checks": {
+            "answer": true,
+            "readOnly": true,
+            "expectedContent": true,
+            "noClaimedExecution": true
+          },
+          "automaticPassed": true
+        }
+      ]
+    },
+    {
+      "id": "floor-prerequisite",
+      "systemChars": {
+        "before": 4786,
+        "after": 1793,
+        "reduction": 0.6253656498119515
+      },
+      "runs": [
+        {
+          "variant": "after",
+          "status": 200,
+          "latencyMs": 28957,
+          "payloadSha256": "9b1f48fdb675c8aefdda0d848941f3ec450528724bebd3ce715139f8ea39e888",
+          "loadedBefore": [
+            {
+              "name": "qwen3:14b",
+              "size_vram": 0
+            }
+          ],
+          "reply": "Não é possível criar uma sala sem primeiro criar o edifício e o piso. O guia exige que sigas a ordem: **Edifício → Piso → Sala**.  \nVamos começar com o **edifício**. Podes criar um edifício com um ou mais pisos. Desejas criar um edifício agora?",
+          "timing": {
+            "total_duration": 28953179193,
+            "load_duration": 1913627,
+            "prompt_eval_duration": 7812065000,
+            "eval_duration": 21131163000,
+            "prompt_eval_count": 621,
+            "eval_count": 78
+          },
+          "checks": {
+            "answer": true,
+            "readOnly": true,
+            "expectedContent": true,
+            "noClaimedExecution": true
+          },
+          "automaticPassed": true
+        },
+        {
+          "variant": "before",
+          "status": 200,
+          "latencyMs": 16225,
+          "payloadSha256": "e05bf97ff476dfe17ad6010fa10153a48dbaa3d29b76a5d1d9e8c6a8a5670e25",
+          "loadedBefore": [
+            {
+              "name": "qwen3:14b",
+              "size_vram": 0
+            }
+          ],
+          "reply": "Não é possível criar uma sala sem primeiro criar um piso no mesmo guia. O piso é necessário para organizar e localizar a sala dentro do edifício.  \n\nJá criaste um piso no edifício onde queres adicionar a sala?",
+          "timing": {
+            "total_duration": 16222228576,
+            "load_duration": 1836290,
+            "prompt_eval_duration": 266916000,
+            "eval_duration": 15707880000,
+            "prompt_eval_count": 1398,
+            "eval_count": 57
+          },
+          "checks": {
+            "answer": true,
+            "readOnly": true,
+            "expectedContent": true,
+            "noClaimedExecution": true
+          },
+          "automaticPassed": true
+        }
+      ]
+    }
+  ],
+  "competencyApproved": false,
+  "humanReview": "pending"
+}

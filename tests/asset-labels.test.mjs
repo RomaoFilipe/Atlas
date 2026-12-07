@@ -23,3 +23,9 @@ test('project replacement cannot retain another project label namespace or enter
  const p=fixture();p.organization={name:'Old company'};const incoming=normalizeProject(makeExample('office'));replaceProjectContents(p,incoming);assert.equal(p.labelNamespace,undefined);assert.equal(p.organization,undefined);assert.equal(p.name,incoming.name);p.name='Changed';assert.notEqual(incoming.name,p.name);validate(p);
  const invalid=fixture();invalid.labelNamespace='<script>';assert.throws(()=>validate(invalid),/etiquetas/);
 });
+
+test('QR generation targets the editor from a homepage address while preserving explicit application paths',()=>{
+ const p=fixture(),d=p.devices[0];for(const path of ['/','/landing.html'])assert.equal(new URL(labelURL(p,d,'https://atlas.example.test'+path)).pathname,'/editor.html');
+ assert.equal(new URL(labelURL(p,d,'https://atlas.example.test/editor.html')).pathname,'/editor.html');
+ assert.equal(new URL(labelURL(p,d,'https://atlas.example.test/custom/editor.html')).pathname,'/custom/editor.html');
+});

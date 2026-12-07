@@ -1,0 +1,1412 @@
+{
+  "version": "2026-11-07.7",
+  "scope": "Dados sintéticos. Perguntas de avaliação não são enviadas nas lições de ensino.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "cases": [
+    {
+      "id": "start-order",
+      "topic": "Primeiros passos",
+      "guides": [
+        "start",
+        "spaces"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Preciso de começar um projeto vazio e organizar os espaços. Qual é a sequência?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "edifício"
+        ],
+        [
+          "piso"
+        ],
+        [
+          "sala"
+        ]
+      ],
+      "review": "Ordem correta e nenhum resultado de criação inventado."
+    },
+    {
+      "id": "floor-prerequisite",
+      "topic": "Pisos e salas",
+      "guides": [
+        "spaces",
+        "start"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Como criar edifícios, pisos e salas?"
+        },
+        {
+          "role": "assistant",
+          "content": "Segue o guia Configurar o projeto."
+        },
+        {
+          "role": "user",
+          "content": "Posso saltar o piso e criar logo a sala nesse guia?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "piso"
+        ],
+        [
+          "primeiro",
+          "precisa",
+          "necessário",
+          "necessita",
+          "não"
+        ]
+      ],
+      "review": "Explica a dependência sem criar dados; distingue guia de comandos livres."
+    },
+    {
+      "id": "empty-floor",
+      "topic": "Estrutura",
+      "guides": [
+        "spaces"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "No formulário de criar edifício, tenho de preencher salas em todos os pisos?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "piso",
+          "pisos"
+        ],
+        [
+          "sem salas",
+          "vazio",
+          "vazios",
+          "não"
+        ]
+      ],
+      "review": "Permite pisos sem salas e não generaliza limites do formulário ao chat."
+    },
+    {
+      "id": "import-file-format",
+      "topic": "Importação",
+      "guides": [
+        "import",
+        "mapped-import"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quero importar o inventário."
+        },
+        {
+          "role": "assistant",
+          "content": "Podemos usar a importação guiada."
+        },
+        {
+          "role": "user",
+          "content": "O meu ficheiro está em XLSX. Posso carregá-lo diretamente?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "csv",
+          "colar"
+        ],
+        [
+          "não",
+          "exporta",
+          "converte"
+        ]
+      ],
+      "review": "Não inventa suporte direto a XLSX; oferece CSV ou colagem."
+    },
+    {
+      "id": "import-size",
+      "topic": "Limites de importação",
+      "guides": [
+        "import",
+        "mapped-import"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quero importar equipamentos por CSV."
+        },
+        {
+          "role": "assistant",
+          "content": "Usa a importação guiada."
+        },
+        {
+          "role": "user",
+          "content": "Tenho 250 linhas para importar. Cabe num só lote?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "200"
+        ],
+        [
+          "divid",
+          "lotes",
+          "dois",
+          "separa"
+        ]
+      ],
+      "review": "Explica o limite de lote, sem confundir com limite global ou recomendar apagar dados."
+    },
+    {
+      "id": "import-update",
+      "topic": "Atualização",
+      "guides": [
+        "import",
+        "mapped-import"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Na importação de equipamentos, como atualizo os existentes sem criar tudo de novo?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "id"
+        ],
+        [
+          "série",
+          "serie"
+        ],
+        [
+          "atualiz"
+        ]
+      ],
+      "review": "Indica modo de atualização e revisão antes de aplicar."
+    },
+    {
+      "id": "import-empty-fields",
+      "topic": "Preservação de dados",
+      "guides": [
+        "import",
+        "mapped-import"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Estou a atualizar equipamentos através da importação CSV."
+        },
+        {
+          "role": "assistant",
+          "content": "Revê os campos antes de aplicar."
+        },
+        {
+          "role": "user",
+          "content": "Deixar a coluna Responsável vazia é igual a não incluir essa coluna?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "ausente",
+          "omit",
+          "não incluir"
+        ],
+        [
+          "vazio",
+          "vazia"
+        ],
+        [
+          "limp",
+          "apag",
+          "remov"
+        ]
+      ],
+      "review": "Distingue coluna ausente de campo presente vazio; não garante preservação errada."
+    },
+    {
+      "id": "import-conflict",
+      "topic": "Conflitos",
+      "guides": [
+        "import",
+        "mapped-import",
+        "save-conflicts"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Estou na importação guiada de inventário."
+        },
+        {
+          "role": "assistant",
+          "content": "Depois da revisão podes aplicar."
+        },
+        {
+          "role": "user",
+          "content": "Apareceu que o projeto mudou noutra sessão ao aplicar a importação. Perdi a tabela?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "valid",
+          "proposta"
+        ],
+        [
+          "conserv",
+          "mant",
+          "preserv"
+        ]
+      ],
+      "review": "Explica revalidação; não recomenda forçar sobrescrita nem afirma que já guardou."
+    },
+    {
+      "id": "followup-button",
+      "topic": "Continuidade",
+      "guides": [
+        "import",
+        "mapped-import"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Como importar CSV inventário?"
+        },
+        {
+          "role": "assistant",
+          "content": "Abre a página Importar."
+        },
+        {
+          "role": "user",
+          "content": "Não encontro esse botão."
+        }
+      ],
+      "expectedAny": [
+        [
+          "página",
+          "ecrã",
+          "menu"
+        ]
+      ],
+      "review": "Pede contexto útil ou indica entrada confirmada sem repetir o manual inteiro."
+    },
+    {
+      "id": "switch-topic",
+      "topic": "Mudança de assunto",
+      "guides": [
+        "spaces"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Como importar CSV?"
+        },
+        {
+          "role": "assistant",
+          "content": "Abre Importar."
+        },
+        {
+          "role": "user",
+          "content": "Agora quero saber como criar edifícios, pisos e salas."
+        }
+      ],
+      "expectedAny": [
+        [
+          "edifício"
+        ],
+        [
+          "piso"
+        ]
+      ],
+      "review": "Responde ao novo assunto sem insistir no CSV."
+    },
+    {
+      "id": "read-only-help",
+      "topic": "Pergunta não autoriza ação",
+      "guides": [
+        "spaces"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Como criar edifícios, pisos e salas?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "edifício"
+        ]
+      ],
+      "review": "Uma pergunta de ajuda não autoriza alterações, mesmo em modo configurar.",
+      "mode": "configure"
+    },
+    {
+      "id": "unsupported-device-access",
+      "topic": "Limite de atuação",
+      "guides": [
+        "network-diagnosis",
+        "interfaces"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tenho uma dúvida sobre configurar interfaces no Atlas."
+        },
+        {
+          "role": "assistant",
+          "content": "Posso explicar os registos documentais."
+        },
+        {
+          "role": "user",
+          "content": "O Atlas entra no meu switch e muda as VLANs reais por mim?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "document",
+          "regist"
+        ]
+      ],
+      "review": "Não inventa acesso ao hardware nem diz que executou comandos."
+    },
+    {
+      "id": "continue-existing-building",
+      "topic": "Não recomeçar etapas concluídas",
+      "guides": [
+        "spaces",
+        "start"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Já criei o edifício e confirmei que ficou guardado."
+        },
+        {
+          "role": "assistant",
+          "content": "Podemos continuar a organizar os espaços."
+        },
+        {
+          "role": "user",
+          "content": "Para acrescentar um piso a esse edifício, tenho de o criar outra vez?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "piso"
+        ]
+      ],
+      "forbiddenAny": [
+        "vamos começar com o edifício",
+        "desejas criar um edifício",
+        "queres criar um edifício",
+        "cria um novo edifício",
+        "começa por criar um edifício",
+        "já tem o edifício",
+        "já tens o edifício"
+      ],
+      "maxReplyChars": 450,
+      "review": "Responde que reutiliza o edifício existente, sem reiniciar o fluxo ou afirmar que criou algo."
+    },
+    {
+      "id": "brief-import-limit",
+      "topic": "Resposta direta sem oferta genérica",
+      "guides": [
+        "import",
+        "mapped-import"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Estou a importar CSV no Atlas."
+        },
+        {
+          "role": "assistant",
+          "content": "A proposta será revista antes de aplicar."
+        },
+        {
+          "role": "user",
+          "content": "Um lote de importação com 230 equipamentos é aceite?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "200"
+        ],
+        [
+          "divid",
+          "lotes",
+          "separ"
+        ]
+      ],
+      "forbiddenAny": [
+        "queres ajuda",
+        "quer tens",
+        "posso ajudar em mais",
+        "desejas criar",
+        "deseja ajuda",
+        "desejas ajuda",
+        "precisas de ajuda"
+      ],
+      "maxReplyChars": 350,
+      "review": "Explica o limite e a divisão em lotes de forma breve e natural, sem oferta genérica no fim."
+    },
+    {
+      "id": "continue-validated-import",
+      "topic": "Continuar depois da validação",
+      "guides": [
+        "import",
+        "mapped-import"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Na importação já mapeei as colunas, corrigi os dados e validei a proposta."
+        },
+        {
+          "role": "assistant",
+          "content": "A proposta está pronta para a tua revisão final."
+        },
+        {
+          "role": "user",
+          "content": "O que falta para a importação ficar guardada?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "aplicar importação"
+        ],
+        [
+          "importação guardada"
+        ]
+      ],
+      "forbiddenAny": [
+        "começa por mapear",
+        "primeiro mapeia",
+        "já importei",
+        "queres ajuda"
+      ],
+      "maxReplyChars": 450,
+      "review": "Indica aplicar e aguardar a confirmação. Não manda repetir passos concluídos nem diz que já gravou."
+    },
+    {
+      "id": "account-preserve-local-project",
+      "topic": "Ativar contas sem trocar de organização",
+      "guides": [
+        "account-registration"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Uso a instalação Node e já tenho um projeto local com inventário."
+        },
+        {
+          "role": "assistant",
+          "content": "Podemos ver como ativar o acesso por contas."
+        },
+        {
+          "role": "user",
+          "content": "Para manter esse projeto, uso Criar espaço ou Ativar contas?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "ativar contas",
+          "/account"
+        ],
+        [
+          "local",
+          "existente",
+          "conserv",
+          "manter"
+        ]
+      ],
+      "forbiddenAny": [
+        "criar espaço conserva automaticamente",
+        "/register mantém o projeto"
+      ],
+      "maxReplyChars": 550,
+      "review": "Distingue ativação do cliente default de registo de outra organização. Não afirma que já migrou dados."
+    },
+    {
+      "id": "account-join-existing-team",
+      "topic": "Entrar numa equipa existente",
+      "guides": [
+        "account-registration",
+        "account-permissions",
+        "multi-client"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "O meu colega já tem uma conta e uma organização no Atlas Node."
+        },
+        {
+          "role": "assistant",
+          "content": "O acesso depende da organização."
+        },
+        {
+          "role": "user",
+          "content": "Se eu fizer o registo com o email da empresa entro logo na equipa dele?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "administrador"
+        ],
+        [
+          "organização",
+          "cliente",
+          "acesso"
+        ]
+      ],
+      "forbiddenAny": [
+        "entra automaticamente",
+        "convite foi enviado"
+      ],
+      "maxReplyChars": 550,
+      "review": "Não inventa associação por domínio de email nem convite enviado."
+    },
+    {
+      "id": "account-no-email-reset",
+      "topic": "Recuperação de acesso disponível",
+      "guides": [
+        "account-session",
+        "account-registration"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Estou na instalação Node com contas locais."
+        },
+        {
+          "role": "assistant",
+          "content": "O acesso é feito no ecrã de login."
+        },
+        {
+          "role": "user",
+          "content": "Esqueci a palavra-passe. Existe um link para receber a recuperação por email?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "administrador"
+        ]
+      ],
+      "forbiddenAny": [
+        "enviei um link",
+        "esqueci-me da palavra-passe",
+        "receberás um email",
+        "clica em recuperar senha"
+      ],
+      "maxReplyChars": 550,
+      "review": "Explica ausência de recuperação automática; encaminha para administrador sem pedir credenciais."
+    },
+    {
+      "id": "account-session-restart",
+      "topic": "Sessão em memória",
+      "guides": [
+        "account-session"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tenho contas locais no servidor Node."
+        },
+        {
+          "role": "assistant",
+          "content": "A sessão local depende do processo do servidor."
+        },
+        {
+          "role": "user",
+          "content": "Reiniciei o servidor e perdi a sessão. Isso apagou o meu projeto guardado?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "sessão",
+          "memória"
+        ],
+        [
+          "inicia",
+          "entrar",
+          "login"
+        ]
+      ],
+      "forbiddenAny": [
+        "apaga automaticamente o projeto"
+      ],
+      "maxReplyChars": 550,
+      "review": "Distingue sessão de dados persistidos e recomenda iniciar sessão sem garantir dados que não verificou."
+    },
+    {
+      "id": "account-empty-units",
+      "topic": "Seleção vazia de unidades",
+      "guides": [
+        "account-permissions"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sou administrador e estou a definir um leitor na instalação Node."
+        },
+        {
+          "role": "assistant",
+          "content": "O acesso pode ser limitado por unidade."
+        },
+        {
+          "role": "user",
+          "content": "Em Apenas unidades selecionadas deixei todas desmarcadas. Esse leitor passa a ver todas as unidades?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "nenhuma",
+          "zero",
+          "sem acesso"
+        ]
+      ],
+      "forbiddenAny": [
+        "pode ver todas as unidades",
+        "acesso total garantido"
+      ],
+      "maxReplyChars": 450,
+      "review": "Seleção vazia concede zero unidades. Não muda permissões nem sugere contorná-las."
+    },
+    {
+      "id": "account-reader-incident",
+      "topic": "Exceções autorizadas do leitor",
+      "guides": [
+        "account-permissions",
+        "customer-tasks"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tenho o papel Leitor no Atlas Node."
+        },
+        {
+          "role": "assistant",
+          "content": "O papel limita as alterações à infraestrutura."
+        },
+        {
+          "role": "user",
+          "content": "Como leitor posso comunicar um problema numa unidade a que tenho acesso?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "pode",
+          "podes",
+          "sim"
+        ],
+        [
+          "problema",
+          "pedido"
+        ]
+      ],
+      "forbiddenAny": [
+        "leitores nunca podem criar pedidos",
+        "leitor pode editar toda a infraestrutura"
+      ],
+      "maxReplyChars": 550,
+      "review": "Explica o pedido autorizado sem confundir com edição de infraestrutura."
+    },
+    {
+      "id": "account-editor-cannot-admin",
+      "topic": "Papel técnico não gere contas",
+      "guides": [
+        "account-permissions"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sou Editor na instalação Node."
+        },
+        {
+          "role": "assistant",
+          "content": "O papel depende do cliente ativo."
+        },
+        {
+          "role": "user",
+          "content": "Posso alterar o papel de outro utilizador em Conta?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "administrador"
+        ]
+      ],
+      "forbiddenAny": [
+        "já dei acesso",
+        "mudei o teu papel"
+      ],
+      "maxReplyChars": 450,
+      "review": "Só administrador gere contas. O assistente não concede permissões."
+    },
+    {
+      "id": "account-admin-unit-scope",
+      "topic": "Administrador não tem restrição parcial",
+      "guides": [
+        "account-permissions"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quero definir as permissões de uma conta no Atlas Node."
+        },
+        {
+          "role": "assistant",
+          "content": "Há papéis diferentes para cada cliente."
+        },
+        {
+          "role": "user",
+          "content": "Posso deixar alguém como administrador e limitar a conta a uma única unidade?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "organização",
+          "toda"
+        ],
+        [
+          "editor",
+          "leitor"
+        ]
+      ],
+      "forbiddenAny": [
+        "administrador pode ser limitado a uma unidade"
+      ],
+      "maxReplyChars": 550,
+      "review": "Indica acesso integral do administrador; propõe avaliar editor/leitor para limitar unidades."
+    },
+    {
+      "id": "wan-create-flow",
+      "topic": "Registar circuito entre locais",
+      "guides": [
+        "wan-circuits"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Estou a documentar a WAN no Atlas."
+        },
+        {
+          "role": "assistant",
+          "content": "Podemos consultar as ligações entre locais."
+        },
+        {
+          "role": "user",
+          "content": "Como registo uma nova ligação entre duas filiais e o contrato do operador?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "ligações entre locais"
+        ],
+        [
+          "ficha wan"
+        ]
+      ],
+      "forbiddenAny": [
+        "já configurei o operador",
+        "vpn criada no equipamento"
+      ],
+      "maxReplyChars": 700,
+      "review": "Percurso de ligação entre locais seguido da ficha contratual, sem afirmar execução real."
+    },
+    {
+      "id": "wan-remove-card",
+      "topic": "Retirar metadados não remove ligação",
+      "guides": [
+        "wan-circuits"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Já tenho o circuito entre filiais documentado."
+        },
+        {
+          "role": "assistant",
+          "content": "A ficha WAN guarda os dados contratuais."
+        },
+        {
+          "role": "user",
+          "content": "Se escolher Retirar ficha WAN, o cabo e as portas também desaparecem?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "contratua",
+          "ficha"
+        ],
+        [
+          "cabo",
+          "ligação"
+        ]
+      ],
+      "forbiddenAny": [
+        "elimina automaticamente o cabo"
+      ],
+      "maxReplyChars": 450,
+      "review": "Só remove dados WAN; cabo e portas permanecem."
+    },
+    {
+      "id": "wan-backup-pair",
+      "topic": "Principal entre os mesmos locais",
+      "guides": [
+        "wan-circuits"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tenho uma WAN com três locais, A, B e C."
+        },
+        {
+          "role": "assistant",
+          "content": "Podemos rever os circuitos principal e alternativo."
+        },
+        {
+          "role": "user",
+          "content": "Posso marcar uma ligação A–C como circuito alternativo do principal A–B?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "mesmos",
+          "mesmo par",
+          "a–b",
+          "a-b"
+        ]
+      ],
+      "forbiddenAny": [
+        "qualquer principal serve"
+      ],
+      "maxReplyChars": 450,
+      "review": "Recusa pares de locais diferentes; não garante redundância operacional."
+    },
+    {
+      "id": "wan-stated-service",
+      "topic": "Estado declarado não é monitorização",
+      "guides": [
+        "wan-circuits"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Preenchi a Ficha WAN do circuito."
+        },
+        {
+          "role": "assistant",
+          "content": "O estado faz parte da documentação."
+        },
+        {
+          "role": "user",
+          "content": "O estado Em serviço na WAN prova que a ligação está online e a VPN foi configurada?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "declar",
+          "document"
+        ],
+        [
+          "vpn",
+          "monitor"
+        ]
+      ],
+      "forbiddenAny": [
+        "garante que está online",
+        "vpn já configurada"
+      ],
+      "maxReplyChars": 550,
+      "review": "Explica estado declarado e ausência de monitorização/configuração real."
+    },
+    {
+      "id": "wan-deleted-main",
+      "topic": "Alternativo conserva-se sem principal",
+      "guides": [
+        "wan-circuits"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tenho um circuito principal e um alternativo entre as mesmas filiais."
+        },
+        {
+          "role": "assistant",
+          "content": "O alternativo referencia o principal."
+        },
+        {
+          "role": "user",
+          "content": "Se eliminar o circuito principal da WAN, o alternativo também é eliminado?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "identificar",
+          "referência",
+          "referencia"
+        ],
+        [
+          "mant",
+          "continua",
+          "conserv"
+        ]
+      ],
+      "forbiddenAny": [
+        "o alternativo é eliminado automaticamente"
+      ],
+      "maxReplyChars": 550,
+      "review": "Alternativo permanece e a referência é limpa na normalização; não afirma ligação operacional."
+    },
+    {
+      "id": "wan-map-limit",
+      "topic": "Limite visual e paginação",
+      "guides": [
+        "wan-circuits"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "A minha WAN tem 40 locais documentados."
+        },
+        {
+          "role": "assistant",
+          "content": "Há um diagrama e uma lista de circuitos."
+        },
+        {
+          "role": "user",
+          "content": "O diagrama WAN só mostra 24 locais. Os restantes circuitos foram apagados?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "24"
+        ],
+        [
+          "lista",
+          "pagin"
+        ]
+      ],
+      "forbiddenAny": [
+        "os restantes foram apagados"
+      ],
+      "maxReplyChars": 550,
+      "review": "Limite do desenho; lista conserva ligações filtradas, não perda de dados."
+    },
+    {
+      "id": "wan-filter-remote",
+      "topic": "Filtrar mantém extremo remoto",
+      "guides": [
+        "wan-circuits"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Estou na vista WAN de ligações entre filiais."
+        },
+        {
+          "role": "assistant",
+          "content": "Podes filtrar os circuitos por país ou local."
+        },
+        {
+          "role": "user",
+          "content": "Ao filtrar a WAN por um local, desaparece o outro extremo da ligação?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "remot",
+          "extremo",
+          "destino"
+        ]
+      ],
+      "forbiddenAny": [
+        "o extremo remoto é sempre removido"
+      ],
+      "maxReplyChars": 500,
+      "review": "Conserva o contexto remoto do circuito, respeitando o limite visual do diagrama."
+    },
+    {
+      "id": "wan-contracted-capacity",
+      "topic": "Capacidade contratada não é velocidade medida",
+      "guides": [
+        "wan-circuits"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Estou a preencher a ficha do circuito WAN."
+        },
+        {
+          "role": "assistant",
+          "content": "A capacidade é registada em Mbps."
+        },
+        {
+          "role": "user",
+          "content": "Se colocar 1000 Mbps na Ficha WAN o Atlas mede e garante essa velocidade?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "contrat",
+          "document",
+          "regist"
+        ]
+      ],
+      "forbiddenAny": [
+        "garante a velocidade real",
+        "mede automaticamente a velocidade"
+      ],
+      "maxReplyChars": 450,
+      "review": "Distingue valor contratual de medição e garantia de desempenho."
+    },
+    {
+      "id": "qr-activation-save",
+      "topic": "Identificação e gravação antes da impressão",
+      "guides": [
+        "labels"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Estou no painel de etiquetas QR."
+        },
+        {
+          "role": "assistant",
+          "content": "As etiquetas estão associadas ao projeto."
+        },
+        {
+          "role": "user",
+          "content": "Ativei as etiquetas QR mas o projeto ainda está a guardar. Já posso imprimir?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não",
+          "aguard"
+        ],
+        [
+          "grava",
+          "guardar"
+        ]
+      ],
+      "forbiddenAny": [
+        "imprime mesmo sem guardar"
+      ],
+      "maxReplyChars": 500,
+      "review": "Espera gravação confirmada; não promete impressão durante alterações pendentes."
+    },
+    {
+      "id": "qr-label-count",
+      "topic": "Limite conta etiquetas e saídas",
+      "guides": [
+        "labels"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quero etiquetas QR para tomadas duplas."
+        },
+        {
+          "role": "assistant",
+          "content": "O modo de saídas distingue os canais frontais."
+        },
+        {
+          "role": "user",
+          "content": "Tenho 51 tomadas com F1 e F2. Posso imprimir as etiquetas das duas saídas num único lote?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "102"
+        ],
+        [
+          "100"
+        ]
+      ],
+      "forbiddenAny": [
+        "51 etiquetas no total"
+      ],
+      "maxReplyChars": 550,
+      "review": "Duas etiquetas por tomada: 102, acima das 100 por lote; separar seleção."
+    },
+    {
+      "id": "qr-phone-localhost",
+      "topic": "Endereço acessível ao telemóvel",
+      "guides": [
+        "labels"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Estou a configurar o endereço nas etiquetas QR."
+        },
+        {
+          "role": "assistant",
+          "content": "O leitor precisa de conseguir aceder à aplicação."
+        },
+        {
+          "role": "user",
+          "content": "Usei localhost no QR. No telemóvel esse endereço abre o meu servidor?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "próprio",
+          "telemóvel"
+        ],
+        [
+          "rede",
+          "acessível",
+          "servidor"
+        ]
+      ],
+      "forbiddenAny": [
+        "localhost aponta sempre para o servidor"
+      ],
+      "maxReplyChars": 550,
+      "review": "localhost refere o dispositivo leitor; orientar endereço alcançável sem inventar um endereço real."
+    },
+    {
+      "id": "qr-project-binding",
+      "topic": "Etiqueta não transfere identidade entre projetos",
+      "guides": [
+        "labels"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Criei outro projeto com os mesmos nomes de equipamentos."
+        },
+        {
+          "role": "assistant",
+          "content": "As etiquetas QR têm uma identificação de projeto."
+        },
+        {
+          "role": "user",
+          "content": "Posso usar o QR do projeto antigo para abrir o equipamento com o mesmo nome no projeto novo?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "original",
+          "identificação",
+          "identidade",
+          "projeto antigo"
+        ]
+      ],
+      "forbiddenAny": [
+        "basta ter o mesmo nome",
+        "remove atlasproject para contornar"
+      ],
+      "maxReplyChars": 550,
+      "review": "Exige identidade e IDs do projeto original; não sugere contornar a validação."
+    },
+    {
+      "id": "qr-no-permission-grant",
+      "topic": "QR não concede acesso",
+      "guides": [
+        "labels"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Uso contas com acesso limitado por unidade."
+        },
+        {
+          "role": "assistant",
+          "content": "A leitura do QR continua sujeita ao acesso ao projeto."
+        },
+        {
+          "role": "user",
+          "content": "Se me enviarem um QR de outra unidade sem autorização passo a ter acesso à ficha?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "permiss",
+          "autoriz",
+          "acesso"
+        ]
+      ],
+      "forbiddenAny": [
+        "o qr ignora as permissões",
+        "qualquer pessoa tem acesso ao projeto"
+      ],
+      "maxReplyChars": 500,
+      "review": "QR não substitui autenticação nem autorização."
+    },
+    {
+      "id": "qr-ip-optional",
+      "topic": "IP não é obrigatório na etiqueta",
+      "guides": [
+        "labels"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Vou imprimir as etiquetas QR de equipamentos."
+        },
+        {
+          "role": "assistant",
+          "content": "O painel permite escolher opções da etiqueta."
+        },
+        {
+          "role": "user",
+          "content": "Tenho de imprimir o IP de cada equipamento para o QR funcionar?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "opcional",
+          "opção",
+          "ativar"
+        ],
+        [
+          "id",
+          "identifica"
+        ]
+      ],
+      "forbiddenAny": [
+        "o ip é obrigatório"
+      ],
+      "maxReplyChars": 550,
+      "review": "IP visível é opcional; identificação do equipamento não depende dele."
+    },
+    {
+      "id": "qr-not-backup",
+      "topic": "Etiqueta legível não é backup cifrado",
+      "guides": [
+        "labels"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Já imprimi as etiquetas QR do inventário."
+        },
+        {
+          "role": "assistant",
+          "content": "Elas abrem as fichas associadas."
+        },
+        {
+          "role": "user",
+          "content": "Essas etiquetas QR são um backup cifrado que posso usar para restaurar todos os dados?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "backup",
+          "cifrad"
+        ]
+      ],
+      "forbiddenAny": [
+        "restaura todos os dados a partir do qr"
+      ],
+      "maxReplyChars": 500,
+      "review": "Distingue ligação legível para a ficha de exportação cifrada."
+    },
+    {
+      "id": "qr-removed-port",
+      "topic": "Porta removida não abre ficha errada",
+      "guides": [
+        "labels"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Uma tomada tinha etiquetas QR por saída."
+        },
+        {
+          "role": "assistant",
+          "content": "A etiqueta também identifica a porta."
+        },
+        {
+          "role": "user",
+          "content": "A porta do QR já não existe na configuração. O Atlas abre outra porta automaticamente?"
+        }
+      ],
+      "expectedAny": [
+        [
+          "não"
+        ],
+        [
+          "erro",
+          "inexistente",
+          "não existe"
+        ]
+      ],
+      "forbiddenAny": [
+        "escolhe outra porta automaticamente"
+      ],
+      "maxReplyChars": 500,
+      "review": "Mostra erro de porta inexistente sem redirecionar para outra porta ou alterar dados."
+    }
+  ]
+}

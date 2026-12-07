@@ -2,7 +2,8 @@
 
 ## Ligações entre locais
 
-Abra **Ligações entre locais**, na navegação lateral. O diagrama mostra ligações
+Na navegação lateral do editor, abra **Configuração avançada → Ligações entre
+locais**. No telemóvel, abra primeiro o painel de navegação. O diagrama mostra ligações
 de dados existentes entre edifícios, com país, unidade e nome do local, mantendo
 as plantas dos pisos separadas. Não inclui ligações de alimentação.
 
@@ -40,7 +41,10 @@ conflitos entre sessões exigem resolver a gravação antes de imprimir.
 
 Confirme o endereço da aplicação que será incluído nos códigos. Para leitura num
 telemóvel, use o IP ou nome acessível na rede, e não `localhost`. Um nome de rede
-estável evita reimprimir etiquetas quando o endereço IP do servidor mudar.
+estável evita reimprimir etiquetas quando o endereço IP do servidor mudar. O endereço
+padrão aponta para `/editor.html`; uma base na raiz é normalizada para o editor.
+Os QR antigos com identificação do projeto e equipamento na raiz são encaminhados
+para o editor, mantendo as verificações de acesso e identidade do projeto.
 
 Filtre por edifício, piso e sala, escolha os equipamentos e reveja as primeiras
 etiquetas. Existem dois modos:

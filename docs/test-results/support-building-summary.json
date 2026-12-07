@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-07T22:34:29.788Z",
+  "installation": "temporary Node test server for tests; changes then loaded into local usage server",
+  "provider": "Ollama unchanged",
+  "inferenceCases": 0,
+  "codeTests": {
+    "passed": 384,
+    "failed": 0
+  },
+  "browser": {
+    "final": {
+      "startTime": "2026-11-07T22:32:05.592Z",
+      "duration": 8834.777,
+      "expected": 4,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "previousRegressionScenariosPassed": 13
+  },
+  "previousRounds": [
+    {
+      "stats": {
+        "startTime": "2026-11-07T22:29:51.896Z",
+        "duration": 57082.325,
+        "expected": 15,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "issues": [
+        "Building dimensions hit semicolon command parser before conversational parser",
+        "Test fixture normalization and waiting corrected in next round"
+      ]
+    },
+    {
+      "stats": {
+        "startTime": "2026-11-07T22:31:07.518Z",
+        "duration": 36570.712,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "issues": [
+        "Normalize synthetic seed before comparing existing records",
+        "Wait for newly generated apply button to be enabled"
+      ]
+    }
+  ],
+  "verified": [
+    "New building, one floor, five rooms, twenty computers and two racks",
+    "No model POSTs on bounded conversational path",
+    "No writes before applying",
+    "Save and undo",
+    "Login recovery after simulated 401",
+    "Brief conversion with simulated model output; editing invalidates old proposal"
+  ],
+  "provenance": {
+    "public/assistant-building-request.js": "3d296c1679fa5e8fc4a4bffaf2dc47184505cb56c948295afd33a1a355ad776c",
+    "public/assistant-project-planning.js": "f8c01d03e9c0f383aa08c0b6a631fe2578dc8514b994cf0824f895504946fca1",
+    "public/assistant-agent.js": "b0ac52cb8940776ba593cb96dc07ef1d6ce94ab21ed80be270da5f31dc440ab3",
+    "public/configuration-chat.js": "49d09a649c626b29ff416404a222438255d13b7a521fd7d1a67a67d0c3ed40ed",
+    "scripts/assistant.mjs": "9ef001e51a63718fb0b9cbc2a1c8bd0762294f9264fb9770d359a220d346827d",
+    "tests/browser/assistant-building-request.spec.mjs": "1887da7e72caa0ebb22688006f84fa258e3954af445610cc0d89242ecd065b81"
+  },
+  "pending": [
+    "Real model evaluation for generic brief conversion",
+    "General free-text coverage",
+    "Multi-floor distribution",
+    "Publication"
+  ],
+  "published": false,
+  "localRuntime": {
+    "url": "http://localhost:3000",
+    "homepageStatus": 200,
+    "loginRequiredAgain": true
+  }
+}

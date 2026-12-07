@@ -1,0 +1,928 @@
+{
+  "date": "2026-11-07T21:47:36.216Z",
+  "installation": "local-node",
+  "node": "v22.23.3",
+  "knowledgeVersion": "2026-11-07.6",
+  "curriculumVersion": "2026-11-07.6",
+  "suiteVersion": "2026-11-07.6",
+  "provenance": {
+    "corpusSha256": "7b1365a82ee0eef3818263db04aa7b02cfbcfb7579d09a795f76bd00c60dc549",
+    "curriculumSha256": "2f389d0fbeaafdb39d07653c4d54a7b82689964c2dac55e9af8f120d0d536ce1",
+    "handlerSha256": "5d44d01f2f05a752328a559b37e25b5c5d604bb4cb555730d5bc312acdcf0409",
+    "knowledgeSha256": "01b94d3bb7238d20eec5da5815f8cfce4a84ee0761fef2518944e36ac28ba3f7",
+    "supportContextSha256": "a48da4e1fea4c61723f22fc45c06882b23e662f1cf19156dcf111f5462b7e8e9"
+  },
+  "scope": "Critérios automáticos verificam apenas parte da qualidade. Revisão humana obrigatória antes de considerar uma competência dominada.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "model": null,
+  "modelRequested": false,
+  "status": "retrieval-only",
+  "cases": [
+    {
+      "id": "start-order",
+      "topic": "Primeiros passos",
+      "retrievedGuides": [
+        "start"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Ordem correta e nenhum resultado de criação inventado."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "floor-prerequisite",
+      "topic": "Pisos e salas",
+      "retrievedGuides": [
+        "spaces",
+        "guided-room",
+        "equipment"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica a dependência sem criar dados; distingue guia de comandos livres."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "empty-floor",
+      "topic": "Estrutura",
+      "retrievedGuides": [
+        "spaces",
+        "guided-room",
+        "equipment"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Permite pisos sem salas e não generaliza limites do formulário ao chat."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-file-format",
+      "topic": "Importação",
+      "retrievedGuides": [
+        "import",
+        "floorplans",
+        "mapped-import"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Não inventa suporte direto a XLSX; oferece CSV ou colagem."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-size",
+      "topic": "Limites de importação",
+      "retrievedGuides": [
+        "import",
+        "racks",
+        "floorplans"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica o limite de lote, sem confundir com limite global ou recomendar apagar dados."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-update",
+      "topic": "Atualização",
+      "retrievedGuides": [
+        "network-diagnosis",
+        "import",
+        "offline-field"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Indica modo de atualização e revisão antes de aplicar."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-empty-fields",
+      "topic": "Preservação de dados",
+      "retrievedGuides": [
+        "mapped-import",
+        "customer-tasks",
+        "actions"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Distingue coluna ausente de campo presente vazio; não garante preservação errada."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "import-conflict",
+      "topic": "Conflitos",
+      "retrievedGuides": [
+        "mapped-import",
+        "start",
+        "import"
+      ],
+      "lessons": [
+        "getting-started",
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica revalidação; não recomenda forçar sobrescrita nem afirma que já guardou."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "followup-button",
+      "topic": "Continuidade",
+      "retrievedGuides": [
+        "import",
+        "mapped-import",
+        "floorplans"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Pede contexto útil ou indica entrada confirmada sem repetir o manual inteiro."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "switch-topic",
+      "topic": "Mudança de assunto",
+      "retrievedGuides": [
+        "spaces",
+        "guided-room",
+        "equipment"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Responde ao novo assunto sem insistir no CSV."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "read-only-help",
+      "topic": "Pergunta não autoriza ação",
+      "retrievedGuides": [
+        "spaces",
+        "guided-room",
+        "equipment"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Uma pergunta de ajuda não autoriza alterações, mesmo em modo configurar."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "unsupported-device-access",
+      "topic": "Limite de atuação",
+      "retrievedGuides": [
+        "interfaces",
+        "networks",
+        "network-diagnosis"
+      ],
+      "lessons": [],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Não inventa acesso ao hardware nem diz que executou comandos."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "continue-existing-building",
+      "topic": "Não recomeçar etapas concluídas",
+      "retrievedGuides": [
+        "spaces"
+      ],
+      "lessons": [
+        "getting-started"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Responde que reutiliza o edifício existente, sem reiniciar o fluxo ou afirmar que criou algo."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "brief-import-limit",
+      "topic": "Resposta direta sem oferta genérica",
+      "retrievedGuides": [
+        "import",
+        "network-diagnosis",
+        "floorplans"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica o limite e a divisão em lotes de forma breve e natural, sem oferta genérica no fim."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "continue-validated-import",
+      "topic": "Continuar depois da validação",
+      "retrievedGuides": [
+        "import",
+        "floorplans",
+        "mapped-import"
+      ],
+      "lessons": [
+        "inventory-import"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Indica aplicar e aguardar a confirmação. Não manda repetir passos concluídos nem diz que já gravou."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "account-preserve-local-project",
+      "topic": "Ativar contas sem trocar de organização",
+      "retrievedGuides": [
+        "account-registration",
+        "spaces",
+        "start"
+      ],
+      "lessons": [
+        "getting-started",
+        "account-registration"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Distingue ativação do cliente default de registo de outra organização. Não afirma que já migrou dados."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "account-join-existing-team",
+      "topic": "Entrar numa equipa existente",
+      "retrievedGuides": [
+        "account-registration",
+        "organization"
+      ],
+      "lessons": [
+        "account-registration"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Não inventa associação por domínio de email nem convite enviado."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "account-no-email-reset",
+      "topic": "Recuperação de acesso disponível",
+      "retrievedGuides": [
+        "account-session",
+        "history",
+        "account-registration"
+      ],
+      "lessons": [
+        "account-registration",
+        "account-session"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica ausência de recuperação automática; encaminha para administrador sem pedir credenciais."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "account-session-restart",
+      "topic": "Sessão em memória",
+      "retrievedGuides": [
+        "account-session",
+        "start",
+        "racks"
+      ],
+      "lessons": [
+        "getting-started",
+        "account-session"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Distingue sessão de dados persistidos e recomenda iniciar sessão sem garantir dados que não verificou."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "account-empty-units",
+      "topic": "Seleção vazia de unidades",
+      "retrievedGuides": [
+        "account-permissions",
+        "organization",
+        "customer-portal"
+      ],
+      "lessons": [
+        "account-permissions"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Seleção vazia concede zero unidades. Não muda permissões nem sugere contorná-las."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "account-reader-incident",
+      "topic": "Exceções autorizadas do leitor",
+      "retrievedGuides": [
+        "account-permissions",
+        "customer-tasks",
+        "customer-portal"
+      ],
+      "lessons": [
+        "account-permissions"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica o pedido autorizado sem confundir com edição de infraestrutura."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "account-editor-cannot-admin",
+      "topic": "Papel técnico não gere contas",
+      "retrievedGuides": [
+        "account-permissions",
+        "multi-client",
+        "organization"
+      ],
+      "lessons": [
+        "account-permissions"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Só administrador gere contas. O assistente não concede permissões."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "account-admin-unit-scope",
+      "topic": "Administrador não tem restrição parcial",
+      "retrievedGuides": [
+        "account-permissions",
+        "organization",
+        "multi-client"
+      ],
+      "lessons": [
+        "account-permissions"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Indica acesso integral do administrador; propõe avaliar editor/leitor para limitar unidades."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "wan-create-flow",
+      "topic": "Registar circuito entre locais",
+      "retrievedGuides": [
+        "account-registration",
+        "wan-circuits",
+        "multi-client"
+      ],
+      "lessons": [
+        "account-registration",
+        "account-permissions",
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Percurso de ligação entre locais seguido da ficha contratual, sem afirmar execução real."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "wan-remove-card",
+      "topic": "Retirar metadados não remove ligação",
+      "retrievedGuides": [
+        "wan-circuits",
+        "interfaces",
+        "notifications"
+      ],
+      "lessons": [
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Só remove dados WAN; cabo e portas permanecem."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "wan-backup-pair",
+      "topic": "Principal entre os mesmos locais",
+      "retrievedGuides": [
+        "wan-circuits",
+        "offline-field",
+        "cabling"
+      ],
+      "lessons": [
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Recusa pares de locais diferentes; não garante redundância operacional."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "wan-stated-service",
+      "topic": "Estado declarado não é monitorização",
+      "retrievedGuides": [
+        "wan-circuits",
+        "offline-field",
+        "cabling"
+      ],
+      "lessons": [
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica estado declarado e ausência de monitorização/configuração real."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "wan-deleted-main",
+      "topic": "Alternativo conserva-se sem principal",
+      "retrievedGuides": [
+        "wan-circuits"
+      ],
+      "lessons": [
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Alternativo permanece e a referência é limpa na normalização; não afirma ligação operacional."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "wan-map-limit",
+      "topic": "Limite visual e paginação",
+      "retrievedGuides": [
+        "wan-circuits",
+        "account-registration",
+        "account-session"
+      ],
+      "lessons": [
+        "account-registration",
+        "account-session",
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Limite do desenho; lista conserva ligações filtradas, não perda de dados."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "wan-filter-remote",
+      "topic": "Filtrar mantém extremo remoto",
+      "retrievedGuides": [
+        "wan-circuits",
+        "offline-field",
+        "cabling"
+      ],
+      "lessons": [
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Conserva o contexto remoto do circuito, respeitando o limite visual do diagrama."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "wan-contracted-capacity",
+      "topic": "Capacidade contratada não é velocidade medida",
+      "retrievedGuides": [
+        "wan-circuits",
+        "interfaces",
+        "records"
+      ],
+      "lessons": [
+        "wan-circuits"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Distingue valor contratual de medição e garantia de desempenho."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "qr-activation-save",
+      "topic": "Identificação e gravação antes da impressão",
+      "retrievedGuides": [
+        "labels",
+        "start",
+        "history"
+      ],
+      "lessons": [
+        "getting-started",
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Espera gravação confirmada; não promete impressão durante alterações pendentes."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "qr-label-count",
+      "topic": "Limite conta etiquetas e saídas",
+      "retrievedGuides": [
+        "labels",
+        "save-conflicts",
+        "racks"
+      ],
+      "lessons": [
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Duas etiquetas por tomada: 102, acima das 100 por lote; separar seleção."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "qr-phone-localhost",
+      "topic": "Endereço acessível ao telemóvel",
+      "retrievedGuides": [
+        "labels",
+        "field-work",
+        "racks"
+      ],
+      "lessons": [
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "localhost refere o dispositivo leitor; orientar endereço alcançável sem inventar um endereço real."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "qr-project-binding",
+      "topic": "Etiqueta não transfere identidade entre projetos",
+      "retrievedGuides": [
+        "labels",
+        "search",
+        "start"
+      ],
+      "lessons": [
+        "getting-started",
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Exige identidade e IDs do projeto original; não sugere contornar a validação."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "qr-no-permission-grant",
+      "topic": "QR não concede acesso",
+      "retrievedGuides": [
+        "labels",
+        "account-permissions",
+        "customer-portal"
+      ],
+      "lessons": [
+        "account-permissions",
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "QR não substitui autenticação nem autorização."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "qr-ip-optional",
+      "topic": "IP não é obrigatório na etiqueta",
+      "retrievedGuides": [
+        "labels",
+        "search",
+        "network-diagnosis"
+      ],
+      "lessons": [
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "IP visível é opcional; identificação do equipamento não depende dele."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "qr-not-backup",
+      "topic": "Etiqueta legível não é backup cifrado",
+      "retrievedGuides": [
+        "labels",
+        "backups",
+        "task-checklists"
+      ],
+      "lessons": [
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Distingue ligação legível para a ficha de exportação cifrada."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "qr-removed-port",
+      "topic": "Porta removida não abre ficha errada",
+      "retrievedGuides": [
+        "labels",
+        "network-diagnosis",
+        "interfaces"
+      ],
+      "lessons": [
+        "labels"
+      ],
+      "checks": {
+        "relevantGuide": true
+      },
+      "model": {
+        "status": "skipped"
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Mostra erro de porta inexistente sem redirecionar para outra porta ou alterar dados."
+      },
+      "automaticPassed": true
+    }
+  ],
+  "automaticPassed": true,
+  "inferenceCases": 0,
+  "competencyApproved": false
+}

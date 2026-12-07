@@ -5,7 +5,7 @@
 Abra **Equipamentos → Importar Excel / CSV**, ou **Empresa e unidades → Importar
 equipamentos**. Selecione a sala de destino, cole a tabela ou carregue um CSV/TSV.
 O ficheiro pode ter até 100 KB e 200 equipamentos; mantém-se o limite global de
-500 equipamentos por projeto.
+10 000 equipamentos por projeto.
 
 As únicas colunas obrigatórias são **Nome** e **Tipo**:
 
@@ -35,8 +35,12 @@ locais, indique edifício, piso e sala; país e unidade resolvem nomes repetidos
 Pode usar apenas Sala, ou Piso e Sala, para outras salas do edifício escolhido.
 Uma localização ambígua impede a importação.
 
-O lote adiciona equipamentos físicos. Não atualiza equipamentos existentes nem
-cria VMs, cabos, redes ou IPs por dedução. Nomes repetidos no mesmo edifício,
+O modo **Adicionar novos equipamentos** adiciona equipamentos físicos. O modo
+**Adicionar e atualizar por ID / série** permite atualizar registos existentes,
+identificados por ID ou número de série. Colunas ausentes preservam os valores;
+campos presentes mas vazios podem limpá-los. Mudanças de sala com cabos exigem
+rever o destino de cada cabo afetado. A importação não cria VMs, cabos, redes
+ou IPs por dedução. Nomes repetidos no mesmo edifício,
 números de série já existentes, IPs repetidos no mesmo domínio, unidades U
 ocupadas, salas protegidas ou sem espaço são apresentados com o número da linha.
 Se existir qualquer erro, nenhum equipamento do lote é aplicado.
@@ -46,6 +50,20 @@ registo. Só depois de confirmar é que os dados são alterados. As posições n
 são sugeridas em espaços livres; confirme-as no local. Se a sala estiver cheia,
 ajuste as suas medidas ou distribua os equipamentos por outras salas.
 A importação pode ser desfeita como uma única operação.
+
+## Importação guiada
+
+Na navegação das páginas de trabalho, abra **Ferramentas → Importar**
+(`/guided-import.html`). É necessário perfil técnico e pelo menos uma sala.
+Carregue CSV/TSV ou cole a tabela do Excel; não abre XLSX diretamente.
+
+Siga **Mapear colunas → Rever e corrigir dados → Validar proposta → Aplicar
+importação**. Reveja os possíveis duplicados e escolha se pretende adicionar ou
+atualizar. A confirmação é **Importação guardada**. Se o projeto tiver mudado
+noutra sessão, a proposta é retirada e precisa de nova validação; a tabela é
+conservada. Ao trocar o ficheiro ou editar a tabela de origem, volte a mapear as
+colunas e rever os dados. Um ficheiro rejeitado pelo tamanho também invalida a
+proposta anterior, para impedir a aplicação inadvertida de dados antigos.
 
 ## Pendências e capacidade
 

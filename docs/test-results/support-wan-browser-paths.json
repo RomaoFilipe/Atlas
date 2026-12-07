@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-07T21:14:19.646Z",
+  "installation": "local-node-temporary-sqlite",
+  "scope": "Sete cenários Chromium, com dados sintéticos. Criação de ligação virtual, edição de cabo de cobre existente, fichas, filtros, exportação e remoção; não configura rede real nem valida produção.",
+  "provenance": {
+    "public/wan.js": "22497d626db793b1c105b7b5d522798bf97f61bb3b985ed3ad8c4b9eecb0fd6f",
+    "public/connection-guide.js": "61d69e6d6da932239dddc945637dbecac0f9ba0ccffa54fea2dab5991f505009",
+    "public/model.js": "f9c7d1daeb35314b322e04a1a28c4ad2feed99ca380f88e5286d01ac04e38cb1",
+    "public/editor-design.js": "1d3eaf9533b1f358faef6d63996c8b953dab73ce22a9d545f884ecee40e3960b",
+    "public/workspace-shell.js": "8325d4804cc2f3cad2cd68a6468969d26a56ef427740f3e9676c66e7f97398f5",
+    "tests/browser/support-wan-paths.spec.mjs": "a2dda7daf7e841d0f48aa98a902f50056176c9bf6af224dcaa37036ff53c32f0",
+    "tests/helpers/wan-fixture.mjs": "05fc6348e90d1fa0ab7dd0858328c968c9fa2cd067c311653bad5d3ee9a01142"
+  },
+  "browser": {
+    "name": "Chromium",
+    "stats": {
+      "startTime": "2026-11-07T21:11:43.992Z",
+      "duration": 20492.869000000002,
+      "expected": 7,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "create a WAN circuit and contract after correcting identical locations at 1280px",
+        "file": "support-wan-paths.spec.mjs",
+        "line": 12,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 4679
+          }
+        ]
+      },
+      {
+        "title": "create a WAN circuit and contract after correcting identical locations at 390px",
+        "file": "support-wan-paths.spec.mjs",
+        "line": 12,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3707
+          }
+        ]
+      },
+      {
+        "title": "an alternate lists only valid principals and can retain unknown optional capacity",
+        "file": "support-wan-paths.spec.mjs",
+        "line": 19,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3038
+          }
+        ]
+      },
+      {
+        "title": "editing ports and cable preserves the contract and withdrawing the WAN card preserves the cable",
+        "file": "support-wan-paths.spec.mjs",
+        "line": 24,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 3355
+          }
+        ]
+      },
+      {
+        "title": "country and local filters preserve the remote endpoint and SVG matches the filtered view",
+        "file": "support-wan-paths.spec.mjs",
+        "line": 29,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 1203
+          }
+        ]
+      },
+      {
+        "title": "a truncated WAN diagram retains all circuits through pagination without changing saved data",
+        "file": "support-wan-paths.spec.mjs",
+        "line": 34,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 1359
+          }
+        ]
+      },
+      {
+        "title": "deleting the principal through the cable list preserves the alternate with its principal unidentified",
+        "file": "support-wan-paths.spec.mjs",
+        "line": 38,
+        "status": "expected",
+        "results": [
+          {
+            "status": "passed",
+            "durationMs": 2280
+          }
+        ]
+      }
+    ]
+  },
+  "codeChecks": {
+    "command": "npm test",
+    "passed": 369,
+    "failed": 0
+  },
+  "documentationCorrection": {
+    "finding": "A entrada WAN está em Configuração avançada na navegação lateral do editor atual.",
+    "updated": [
+      "public/assistant-knowledge.js",
+      "scripts/support-curriculum.mjs",
+      "docs/wan-labels.md"
+    ],
+    "initialTestCorrection": "O primeiro ensaio procurava o botão dentro de um grupo fechado. Foi interrompido ao identificar o percurso correto; este relatório contém a validação posterior concluída."
+  },
+  "verified": [
+    "Criação virtual e ficha em 1280 e 390 px",
+    "Locais iguais rejeitados sem criar ligação; correção permite continuar",
+    "Capacidade negativa rejeitada e capacidade opcional vazia conservada como null",
+    "Alternativo só lista principal do mesmo par de locais; principal por identificar é permitido",
+    "Editar cabo conserva ficha WAN e portas; retirar ficha conserva a ligação",
+    "Filtros preservam extremo remoto e SVG corresponde à vista filtrada",
+    "Diagrama com 28 locais mostra 24 e lista mantém 27 circuitos em páginas de 20 e 7",
+    "Eliminar principal na lista de cabos conserva alternativo com referência limpa"
+  ],
+  "limitations": [
+    "Não cobre criação de cobre/fibra desde zero nem todos os limites numéricos",
+    "Projeto local sem contas; não revalida permissões por unidade ou instalação alojada",
+    "Não executa o modelo ou comandos na rede real"
+  ],
+  "modelInference": false,
+  "competencyApproved": false,
+  "published": false
+}

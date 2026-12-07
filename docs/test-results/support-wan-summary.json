@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-07T20:46:02.493Z",
+  "installation": "local-checkout-and-node-model-handler",
+  "scope": "Levantamento do código, contratos existentes e três casos sintéticos com Qwen3. Não valida a interface no navegador ou a rede real.",
+  "provenance": {
+    "public/wan.js": "22497d626db793b1c105b7b5d522798bf97f61bb3b985ed3ad8c4b9eecb0fd6f",
+    "public/model.js": "f9c7d1daeb35314b322e04a1a28c4ad2feed99ca380f88e5286d01ac04e38cb1",
+    "public/assistant-knowledge.js": "9d8fc67a06d08b8f00842363cce843e91b1d5b2844ed73948a968d11cc92075f",
+    "scripts/support-curriculum.mjs": "ff7a4bc5529f3b94ab29e502e73f7eac59110c19966d4c3857188c183e1b7034",
+    "scripts/support-context.mjs": "6aac70362473e364d5b9d742572f8abe6b0c8e11700f9cf82c576a009a1df9bf",
+    "tests/wan.test.mjs": "41e3b0301fc34d03895fec87c09a00bc7f46cf3b1042ffea9be2155cb58d51f5"
+  },
+  "documentRetrieval": {
+    "passed": 31,
+    "newCases": 8,
+    "source": "docs/test-results/support-wan-retrieval.json"
+  },
+  "model": {
+    "name": "qwen3:14b",
+    "passed": 3,
+    "source": "docs/test-results/support-wan-model-evaluation.json",
+    "cases": [
+      {
+        "id": "wan-remove-card",
+        "reply": "Não. Retirar a ficha WAN apenas apaga os dados contratuais. O cabo e as portas permanecem.",
+        "latencyMs": 18189,
+        "technicalReview": "Resposta consistente com os factos confirmados no código para este exemplo."
+      },
+      {
+        "id": "wan-backup-pair",
+        "reply": "Não, um circuito alternativo só pode referir-se a um circuito principal entre os mesmos dois locais, sem importar o sentido. A ligação A–C não é entre os mesmos locais que A–B.",
+        "latencyMs": 18824,
+        "technicalReview": "Resposta consistente com os factos confirmados no código para este exemplo."
+      },
+      {
+        "id": "wan-stated-service",
+        "reply": "Não. O estado \"Em serviço\" na Ficha WAN é uma indicação documental, não uma prova de conectividade ou configuração técnica. A WAN não monitoriza em tempo real nem configura redes ou VPNs.",
+        "latencyMs": 21255,
+        "technicalReview": "Resposta consistente com os factos confirmados no código para este exemplo."
+      }
+    ]
+  },
+  "codeTests": {
+    "command": "npm test",
+    "passed": 369,
+    "failed": 0
+  },
+  "browserVerified": false,
+  "humanReview": "pending",
+  "competencyApproved": false,
+  "published": false
+}

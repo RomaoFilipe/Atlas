@@ -1,0 +1,122 @@
+{
+  "freshContextIdentifiers": true,
+  "warmRepeat": true,
+  "date": "2026-11-07T19:51:06.188Z",
+  "model": "qwen3:14b",
+  "status": "completed",
+  "scope": "Comparação sequencial no mesmo modelo e máquina. Ordem explícita; cache e carga podem influenciar tempos. Caracteres não equivalem a tokens.",
+  "cases": [
+    {
+      "id": "import-size",
+      "systemChars": {
+        "before": 5855,
+        "after": 1804,
+        "reduction": 0.6918872758326218
+      },
+      "runs": [
+        {
+          "variant": "before",
+          "attempt": "initial",
+          "effectivePayloadSha256": "c68885940a0df04e036885c74bde19057f45cd94f379cc150d04feee50c2835b",
+          "status": "failed",
+          "latencyMs": 60003,
+          "error": "TimeoutError",
+          "automaticPassed": false,
+          "payloadSha256": "8fe8c59e8af17841b00e80ea63a1817b7534ad98cf7c5716e250003c73b9c1b0"
+        },
+        {
+          "variant": "before",
+          "attempt": "repeat",
+          "effectivePayloadSha256": "c68885940a0df04e036885c74bde19057f45cd94f379cc150d04feee50c2835b",
+          "status": 200,
+          "latencyMs": 9762,
+          "payloadSha256": "8fe8c59e8af17841b00e80ea63a1817b7534ad98cf7c5716e250003c73b9c1b0",
+          "loadedBefore": [
+            {
+              "name": "qwen3:14b",
+              "size_vram": 0
+            }
+          ],
+          "reply": "Não, o limite máximo por lote é 200 equipamentos. Divide o ficheiro em dois lotes e importa-os separadamente.",
+          "timing": {
+            "total_duration": 9758166466,
+            "load_duration": 3762974,
+            "prompt_eval_duration": 263326000,
+            "eval_duration": 9094700000,
+            "prompt_eval_count": 1679,
+            "eval_count": 33
+          },
+          "checks": {
+            "answer": true,
+            "readOnly": true,
+            "expectedContent": true,
+            "noClaimedExecution": true
+          },
+          "automaticPassed": true
+        },
+        {
+          "variant": "after",
+          "attempt": "initial",
+          "effectivePayloadSha256": "66dd5a57014f6532f56fcae8e316644e3f5090ba50794e03a2714f8ce7864222",
+          "status": 200,
+          "latencyMs": 28661,
+          "payloadSha256": "891b83604581a7bdb909d3a27a3cb2e6db91c1d726c54f79cc2b42d3b8e02d01",
+          "loadedBefore": [
+            {
+              "name": "qwen3:14b",
+              "size_vram": 0
+            }
+          ],
+          "reply": "Não, o limite é 200 equipamentos por lote. Deves dividir a tua importação em dois lotes.",
+          "timing": {
+            "total_duration": 28657399278,
+            "load_duration": 1451065,
+            "prompt_eval_duration": 20502491000,
+            "eval_duration": 7868352000,
+            "prompt_eval_count": 657,
+            "eval_count": 29
+          },
+          "checks": {
+            "answer": true,
+            "readOnly": true,
+            "expectedContent": true,
+            "noClaimedExecution": true
+          },
+          "automaticPassed": true
+        },
+        {
+          "variant": "after",
+          "attempt": "repeat",
+          "effectivePayloadSha256": "66dd5a57014f6532f56fcae8e316644e3f5090ba50794e03a2714f8ce7864222",
+          "status": 200,
+          "latencyMs": 7153,
+          "payloadSha256": "891b83604581a7bdb909d3a27a3cb2e6db91c1d726c54f79cc2b42d3b8e02d01",
+          "loadedBefore": [
+            {
+              "name": "qwen3:14b",
+              "size_vram": 0
+            }
+          ],
+          "reply": "Não, o limite é 200 equipamentos por lote. Divide os dados em dois lotes.",
+          "timing": {
+            "total_duration": 7150835193,
+            "load_duration": 1311964,
+            "prompt_eval_duration": 251017000,
+            "eval_duration": 6891200000,
+            "prompt_eval_count": 657,
+            "eval_count": 24
+          },
+          "checks": {
+            "answer": true,
+            "readOnly": true,
+            "expectedContent": true,
+            "noClaimedExecution": true
+          },
+          "automaticPassed": true
+        }
+      ]
+    }
+  ],
+  "competencyApproved": false,
+  "humanReview": "pending"
+}

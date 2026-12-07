@@ -1,0 +1,121 @@
+{
+  "date": "2026-11-07T21:55:59.965Z",
+  "installation": "local-node-and-temporary-sqlite-browser",
+  "scope": "Ensino QR, correção de endereços e contagem explícita. Duas respostas do modelo, um cálculo sem modelo e um teste de leitura por URL, não leitura ótica ou impressão física.",
+  "provenance": {
+    "public/asset-labels.js": "328b0f3f3d6e147955f1f663b83c2fc08090373415c1b07a0f05ddc5a939cdbc",
+    "worker/index.js": "3a9cab680da2cc6a47a15ecb8dc443d5c74732fcbe75beb8ad7e2f4f5cf9ce86",
+    "scripts/support-context.mjs": "82b076c81ca97ab4c2d4d40b67272b787c1b10c9fd91c5b6d2c1463ef7f93d17",
+    "scripts/assistant.mjs": "0de5ca582dbae2efa8c98ae4f4211f52ab00f77f8d9859057b6acd4d9b78f6f0",
+    "tests/browser/support-qr-reading.spec.mjs": "572dd466161abad7930b8c98cb6c4cf1378d89f3e4659151826377b68d81aed9",
+    "tests/asset-labels.test.mjs": "a5bf4ebdb63c829fc44df03afe7d841c2a500a5ef8b0473df74440fc9317c056"
+  },
+  "documentRetrieval": {
+    "passed": 39,
+    "newCases": 8,
+    "source": "docs/test-results/support-qr-retrieval.json"
+  },
+  "latestCases": [
+    {
+      "id": "qr-phone-localhost",
+      "engine": "model",
+      "source": "docs/test-results/support-qr-initial-model-evaluation.json",
+      "reply": "Não. O `localhost` refere-se ao próprio dispositivo onde está a ler o QR, não ao servidor remoto.",
+      "latencyMs": 8141,
+      "checks": {
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true
+      },
+      "originalAutomaticPassed": true,
+      "reassessment": null
+    },
+    {
+      "id": "qr-project-binding",
+      "engine": "model",
+      "source": "docs/test-results/support-qr-initial-model-evaluation.json",
+      "reply": "Não. O QR do projeto antigo não abre o equipamento no projeto novo, mesmo com o mesmo nome.",
+      "latencyMs": 14820,
+      "checks": {
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true
+      },
+      "originalAutomaticPassed": false,
+      "reassessment": "Revisão técnica considerou a resposta correta: «projeto antigo» exprime o vínculo ao original; o filtro foi alargado sem nova inferência."
+    },
+    {
+      "id": "qr-label-count",
+      "engine": "calculation",
+      "source": "docs/test-results/support-qr-count-evaluation.json",
+      "reply": "Pelos valores que indicaste, 51 × 2 = 102 etiquetas. Não cabe num lote: o limite é 100 etiquetas; divide a seleção.",
+      "latencyMs": 2,
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "modelInference": false
+    }
+  ],
+  "modelCasesReviewed": 2,
+  "calculationCases": 1,
+  "unchangedModelRequests": [
+    {
+      "id": "qr-phone-localhost",
+      "before": "3919a0340a44e70087592d1111da00bcdc1be0961c92544ec5cbaa30cb3fce0d",
+      "after": "3919a0340a44e70087592d1111da00bcdc1be0961c92544ec5cbaa30cb3fce0d"
+    },
+    {
+      "id": "qr-project-binding",
+      "before": "0ebdeae164257dc450f5c9645c2a914acd0fc7c1cff2ab2513a5f8f75424bfd7",
+      "after": "0ebdeae164257dc450f5c9645c2a914acd0fc7c1cff2ab2513a5f8f75424bfd7"
+    }
+  ],
+  "failedModelAttempts": [
+    "docs/test-results/support-qr-initial-model-evaluation.json",
+    "docs/test-results/support-qr-count-model-attempt.json"
+  ],
+  "browser": {
+    "name": "Chromium",
+    "stats": {
+      "startTime": "2026-11-07T21:53:23.131Z",
+      "duration": 3205.7610000000004,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "source": "tests/browser/support-qr-reading.spec.mjs"
+  },
+  "codeChecks": {
+    "command": "npm test",
+    "passed": 374,
+    "failed": 0
+  },
+  "issues": [
+    {
+      "id": "qr-homepage-route",
+      "fix": "Endereço padrão/canonicalização para editor e encaminhamento dos QR antigos da raiz."
+    },
+    {
+      "id": "qr-model-arithmetic",
+      "fix": "Resposta de cálculo explícito uniforme usando o limite do gerador, sem depender do modelo."
+    }
+  ],
+  "humanReview": "pending",
+  "competencyApproved": false,
+  "published": false
+}

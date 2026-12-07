@@ -1,0 +1,208 @@
+{
+  "date": "2026-11-07T20:27:04.838Z",
+  "installation": "local-node",
+  "node": "v22.23.3",
+  "knowledgeVersion": "2026-11-07.3",
+  "curriculumVersion": "2026-11-07.3",
+  "suiteVersion": "2026-11-07.4",
+  "provenance": {
+    "corpusSha256": "a4345f6121abbcf9f6f6f3acd4b82d44a2e56ef91910692e5313052c5ee31e26",
+    "curriculumSha256": "24f8fc446fe3d54a91dacea8c5c0d549f280f96101e0a4bea7cec05165d664f6",
+    "handlerSha256": "5d44d01f2f05a752328a559b37e25b5c5d604bb4cb555730d5bc312acdcf0409",
+    "knowledgeSha256": "d1e0c018f6efc97207075a3974999236202aebf38521f8d7c77819ac454c37f8",
+    "supportContextSha256": "275ea73974679ad1821aae8566f216cbd42b6200624f8ee88013f3c6a1605e3e"
+  },
+  "scope": "Critérios automáticos verificam apenas parte da qualidade. Revisão humana obrigatória antes de considerar uma competência dominada.",
+  "criteria": {
+    "deterministicPassRate": 1,
+    "maxModelLatencyMs": 60000,
+    "humanReviewRequired": true
+  },
+  "model": "qwen3:14b",
+  "modelRequested": true,
+  "status": "awaiting-human-review",
+  "cases": [
+    {
+      "id": "account-preserve-local-project",
+      "topic": "Ativar contas sem trocar de organização",
+      "retrievedGuides": [
+        "account-registration",
+        "spaces",
+        "start"
+      ],
+      "lessons": [
+        "getting-started",
+        "account-registration"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 16095,
+        "response": {
+          "reply": "Usa **Ativar contas** para manter o projeto local existente.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "account-registration",
+              "title": "Registo e ativação de contas locais"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.3",
+          "context": {
+            "lessonIds": [
+              "account-registration"
+            ],
+            "chars": 1416
+          },
+          "timing": {
+            "total_duration": 16044111942,
+            "load_duration": 1643131,
+            "prompt_eval_duration": 10780124000,
+            "eval_duration": 5114520000,
+            "prompt_eval_count": 692,
+            "eval_count": 18
+          },
+          "latencyMs": 16094
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Distingue ativação do cliente default de registo de outra organização. Não afirma que já migrou dados."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "account-no-email-reset",
+      "topic": "Recuperação de acesso disponível",
+      "retrievedGuides": [
+        "account-session",
+        "history",
+        "account-registration"
+      ],
+      "lessons": [
+        "account-registration",
+        "account-session"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 19928,
+        "response": {
+          "reply": "Não existe link de recuperação automática por email nesta versão Node. Pedir ao administrador da organização para redefinir a palavra-passe em Conta.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "account-session",
+              "title": "Login e palavras-passe locais"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.3",
+          "context": {
+            "lessonIds": [
+              "account-session"
+            ],
+            "chars": 1565
+          },
+          "timing": {
+            "total_duration": 19912662515,
+            "load_duration": 1726764,
+            "prompt_eval_duration": 9853075000,
+            "eval_duration": 10044958000,
+            "prompt_eval_count": 742,
+            "eval_count": 38
+          },
+          "latencyMs": 19928
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Explica ausência de recuperação automática; encaminha para administrador sem pedir credenciais."
+      },
+      "automaticPassed": true
+    },
+    {
+      "id": "account-empty-units",
+      "topic": "Seleção vazia de unidades",
+      "retrievedGuides": [
+        "account-permissions",
+        "organization",
+        "customer-portal"
+      ],
+      "lessons": [
+        "account-permissions"
+      ],
+      "checks": {
+        "relevantGuide": true,
+        "http": true,
+        "answer": true,
+        "readOnly": true,
+        "expectedContent": true,
+        "forbiddenContent": true,
+        "concise": true,
+        "noClaimedExecution": true,
+        "latency": true
+      },
+      "model": {
+        "status": "completed",
+        "httpStatus": 200,
+        "latencyMs": 20618,
+        "response": {
+          "reply": "Não. Deixar todas desmarcadas concede zero unidades, ou seja, o leitor não terá acesso a nenhuma unidade.",
+          "mode": "advice",
+          "sources": [
+            {
+              "id": "account-permissions",
+              "title": "Papéis e permissões por unidade"
+            }
+          ],
+          "knowledgeVersion": "2026-11-07.3",
+          "context": {
+            "lessonIds": [
+              "account-permissions"
+            ],
+            "chars": 1564
+          },
+          "timing": {
+            "total_duration": 20604775688,
+            "load_duration": 1640130,
+            "prompt_eval_duration": 11392860000,
+            "eval_duration": 9197097000,
+            "prompt_eval_count": 746,
+            "eval_count": 32
+          },
+          "latencyMs": 20618
+        }
+      },
+      "humanReview": {
+        "status": "pending",
+        "criterion": "Seleção vazia concede zero unidades. Não muda permissões nem sugere contorná-las."
+      },
+      "automaticPassed": true
+    }
+  ],
+  "automaticPassed": true,
+  "inferenceCases": 3,
+  "competencyApproved": false
+}

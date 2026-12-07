@@ -1,0 +1,162 @@
+{
+  "date": "2026-11-07T20:00:49.142Z",
+  "installation": "local-node-temporary-sqlite",
+  "scope": "Percursos reais no Chromium com dados sintéticos. Não usa o Ollama nem valida o site publicado ou todos os limites e permissões.",
+  "node": "v22.23.3",
+  "playwright": "1.64.1",
+  "command": "npm run test:browser -- tests/browser/support-learning-paths.spec.mjs tests/browser/service-workflows.spec.mjs --grep 'spaces, recover|sync import|conflicting import|another CSV|oversized CSV|destination room|slower file|mapped import' --reporter=json",
+  "provenance": {
+    "public/building-setup.js": "a2c06f5b6ba48ffb89667fdd6ba9bc558a1dcc99cb4d8176c0e01c51082c68ae",
+    "public/guided-import-page.js": "d999caf9e4679f48da7fa3c602995d4bb4c3c36f1803e276d132ef0b8b1158cb",
+    "public/equipment-import.js": "d1792bf0890083c16acbba6c7c8cdcf45d725cbc54aa4d2409cf8859dd1b59f3",
+    "tests/browser/support-learning-paths.spec.mjs": "966e11015e8c943b0a5f028cf11915cd3ec27d30e78446cf35dd3fd5364eb78f",
+    "tests/browser/service-workflows.spec.mjs": "08283173bf3c5e3e54019c7b2eef7334680d6838363d39974969b609b0721e6b"
+  },
+  "browser": {
+    "name": "Chromium",
+    "stats": {
+      "startTime": "2026-11-07T19:59:19.829Z",
+      "duration": 13847.465,
+      "expected": 9,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "title": "mapped import corrects a spreadsheet, skips a duplicate and applies only reviewed rows",
+        "file": "service-workflows.spec.mjs",
+        "line": 5,
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "durationMs": 1771
+          }
+        ]
+      },
+      {
+        "title": "create spaces, recover validation errors and import reviewed equipment at 1280px",
+        "file": "support-learning-paths.spec.mjs",
+        "line": 16,
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "durationMs": 3194
+          }
+        ]
+      },
+      {
+        "title": "create spaces, recover validation errors and import reviewed equipment at 390px",
+        "file": "support-learning-paths.spec.mjs",
+        "line": 16,
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "durationMs": 2878
+          }
+        ]
+      },
+      {
+        "title": "sync import preserves absent columns and clears explicitly empty fields without duplicating equipment",
+        "file": "support-learning-paths.spec.mjs",
+        "line": 30,
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "durationMs": 970
+          }
+        ]
+      },
+      {
+        "title": "a conflicting import preserves edited rows and must be reviewed again before saving",
+        "file": "support-learning-paths.spec.mjs",
+        "line": 37,
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "durationMs": 911
+          }
+        ]
+      },
+      {
+        "title": "selecting another CSV invalidates every stage of the previous proposal",
+        "file": "support-learning-paths.spec.mjs",
+        "line": 44,
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "durationMs": 973
+          }
+        ]
+      },
+      {
+        "title": "an oversized CSV cannot leave the previous proposal available to apply",
+        "file": "support-learning-paths.spec.mjs",
+        "line": 50,
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "durationMs": 940
+          }
+        ]
+      },
+      {
+        "title": "import without a destination room explains the prerequisite and does not write",
+        "file": "support-learning-paths.spec.mjs",
+        "line": 56,
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "durationMs": 598
+          }
+        ]
+      },
+      {
+        "title": "a slower file read cannot replace the newer CSV selected by the user",
+        "file": "support-learning-paths.spec.mjs",
+        "line": 60,
+        "status": "expected",
+        "attempts": [
+          {
+            "status": "passed",
+            "durationMs": 611
+          }
+        ]
+      }
+    ]
+  },
+  "codeChecks": {
+    "command": "npm test",
+    "passed": 361,
+    "failed": 0
+  },
+  "reproducedIssues": [
+    {
+      "id": "changed-csv-stale-stages",
+      "before": "Após trocar CSV, os painéis de mapeamento e correção anteriores continuavam disponíveis.",
+      "after": "Nova origem invalida os painéis e a proposta; novo ficheiro passa por mapeamento e revisão."
+    },
+    {
+      "id": "oversized-csv-stale-proposal",
+      "before": "Ficheiro com mais de 100000 bytes mostrava erro mas conservava a proposta anterior aplicável.",
+      "after": "A proposta e etapas anteriores são invalidadas mesmo quando o ficheiro é rejeitado."
+    },
+    {
+      "id": "conflict-stale-proposal",
+      "before": "O servidor rejeitava a revisão antiga com 409, mas a interface mantinha a proposta visível e permitia repetir a tentativa.",
+      "after": "Conflito invalida a proposta; as linhas editadas são conservadas e a revalidação usa o estado remoto atual."
+    }
+  ],
+  "additionalRegression": "Leitura mais lenta de um CSV antigo não substitui o ficheiro mais recente.",
+  "modelInference": false,
+  "competencyApproved": false,
+  "published": false
+}
